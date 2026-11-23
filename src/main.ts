@@ -1,0 +1,57 @@
+import * as THREE from 'three';
+import { bindCache } from './map/MapCache.ts';
+import { bindOptions } from './ui/options.ts';
+import { ODBL_CREDIT } from './map/OverpassClient.ts';
+import { currentYear, setYear } from './ui/timeline.ts';
+
+const cache = bindCache('cable-globe-map');
+
+const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x02060c);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 20);
+camera.position.set(0, 0, 3.2);
+const globe = new THREE.Mesh(
+  new THREE.SphereGeometry(1, 64, 48),
+  new THREE.MeshPhongMaterial({ color: 0x123a5c, shininess: 8 }),
+);
+scene.add(globe);
+scene.add(new THREE.AmbientLight(0x6688aa, 0.5));
+const sun = new THREE.DirectionalLight(0xffffff, 0.9);
+sun.position.set(4, 2, 3);
+scene.add(sun);
+
+function resize(): void {
+  const w = canvas.clientWidth || window.innerWidth;
+  const h = canvas.clientHeight || window.innerHeight - 80;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(h, 1);
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+function tick(): void {
+  globe.rotation.y += 0.0015;
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+tick();
+
+const opt = document.querySelector<HTMLElement>('#options')!;
+document.querySelector('#optBtn')!.addEventListener('click', () => { opt.hidden = !opt.hidden; });
+void bindOptions(opt, cache);
+
+const yearEl = document.querySelector<HTMLInputElement>('#year')!;
+const yearVal = document.querySelector('#yearVal')!;
+const kpiYear = document.querySelector('#kpiYear')!;
+yearEl.addEventListener('input', () => {
+  setYear(Number(yearEl.value));
+  yearVal.textContent = String(currentYear());
+  kpiYear.textContent = String(currentYear());
+});
+setYear(Number(yearEl.value));
+
+document.querySelector('#foot')!.textContent =
+  `${ODBL_CREDIT} · GEBCO (public domain) · EMODnet (CC BY 4.0) · GEM pipelines (CC BY 4.0). No TeleGeography. See SOURCES.md.`;
+void cache;

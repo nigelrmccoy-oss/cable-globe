@@ -1,0 +1,42 @@
+# Sources — Cable Globe
+
+Public, openly licensed layers only. **Do not use TeleGeography Submarine Cable Map data** (subscriber database; geocoded use requires an annual licence; do not bake or redistribute it).
+
+## Open cable and pipeline layers
+
+- OpenStreetMap `submarine=yes` ways (telecom, power and pipelines are mixed — keep tags). ODbL. © OpenStreetMap contributors. Query via public Overpass mirrors, not the Ontario extract.
+- EMODnet Human Activities, CC BY 4.0 (Dutch telecom removed from some layers). Records:
+  - https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de
+  - https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc
+  - https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/aca3dd01-77ac-47fe-8291-6ca916daaa6d
+- GEM oil & gas pipelines (GOIT/GGIT), CC BY 4.0: https://github.com/GlobalEnergyMonitor/GOIT-GGIT-pipeline-routes
+- NOAA Marine Cadastre submarine cables (US waters): https://www.fisheries.noaa.gov/inport/item/66190
+
+## Bathymetry
+
+- GEBCO (public domain) web map / tiles: https://www.gebco.net/data-products/gebco-web-services/web-map-service
+  Cache under the 16 GB LRU. No Cesium ion / Bing / Google persistence.
+
+## Historic landmark cables (routes are ESTIMATE)
+
+Routes should run from documented landing points and follow the shelf, not a pure great circle.
+
+- Dover–Calais: 28 Aug 1850 (failed within a day); lasting 1851.
+- 1858 transatlantic (weeks); 1866 first lasting Atlantic cable.
+- TAT-1: 25 Sep 1956, Oban–Clarenville, 36 voice channels.
+- TAT-8: 14 Dec 1988, first transatlantic fibre, 280 Mbit/s, ~40,000 channels.
+- History narrative: https://atlantic-cable.com (ask before copying scans or long verbatim text).
+- Library of Congress 1858 chart, public domain: https://www.loc.gov/item/99466769
+- Mediterranean telegraph 1850–1950 dataset: https://doi.org/10.12795/11441/166658
+
+## Cut / repair context (for scenarios; do not invent attribution of blame)
+
+- Repair fleet size cited via SubTel / Verge 2024 (~77 cable ships, ~22 repair) — treat as **ESTIMATE** and cite.
+- 2008 Mediterranean cuts (SEA-ME-WE-4, FLAG, ~10 days).
+- Tonga volcanic eruption: 15 Jan–22 Feb 2022.
+- Red Sea, 24 Feb 2024 (AAE-1, Seacom/TGN, EIG; *Rubymar* anchor reports).
+- Baltic, 17–18 Nov 2024 (C-Lion1, BCS East; **no conclusive public proof** the cuts were deliberate).
+
+## Not used
+
+TeleGeography maps, databases, KMLs or tile APIs. Any other subscriber cable atlas.
