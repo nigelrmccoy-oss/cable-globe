@@ -1,0 +1,139 @@
+{
+  "wrecks": [
+    {
+      "name": "HMHS Britannic",
+      "lat": 37.12,
+      "lon": 25.18,
+      "depth": 120,
+      "year": 1916,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/HMHS_Britannic"
+    },
+    {
+      "name": "USS Arizona",
+      "lat": 21.43,
+      "lon": -157.94,
+      "depth": 12,
+      "year": 1941,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/USS_Arizona_(BB-39)"
+    },
+    {
+      "name": "Yamato",
+      "lat": 30.37,
+      "lon": 128.4,
+      "depth": 340,
+      "year": 1945,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/Japanese_battleship_Yamato"
+    },
+    {
+      "name": "HMS Hood",
+      "lat": 63.3,
+      "lon": -31.85,
+      "depth": 2800,
+      "year": 1941,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/HMS_Hood"
+    },
+    {
+      "name": "Mary Rose",
+      "lat": 50.805,
+      "lon": -1.11,
+      "depth": 4,
+      "year": 1545,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/Mary_Rose"
+    },
+    {
+      "name": "Vasa",
+      "lat": 59.329,
+      "lon": 18.093,
+      "depth": 0,
+      "year": 1628,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/Vasa_(ship)"
+    },
+    {
+      "name": "SS Central America",
+      "lat": 32.1,
+      "lon": -73.5,
+      "depth": 2200,
+      "year": 1857,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/SS_Central_America"
+    },
+    {
+      "name": "Wilhelm Gustloff",
+      "lat": 55.07,
+      "lon": 17.4,
+      "depth": 44,
+      "year": 1945,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/Wilhelm_Gustloff_(ship)"
+    },
+    {
+      "name": "Empress of Ireland",
+      "lat": 44.3,
+      "lon": -73.3,
+      "depth": 45,
+      "year": 1914,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/Empress_of_Ireland"
+    },
+    {
+      "name": "USS Indianapolis",
+      "lat": -8.5,
+      "lon": 141.5,
+      "depth": 18000,
+      "year": 1945,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/USS_Indianapolis_(CA-35)"
+    },
+    {
+      "name": "Costa Concordia",
+      "lat": 42.36,
+      "lon": 10.9,
+      "depth": 30,
+      "year": 2012,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/Costa_Concordia_disaster"
+    },
+    {
+      "name": "Batavia",
+      "lat": -28.95,
+      "lon": 113.7,
+      "depth": 5,
+      "year": 1629,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/Batavia_(ship)"
+    },
+    {
+      "name": "Whydah Gally",
+      "lat": 41.75,
+      "lon": -70.15,
+      "depth": 3,
+      "year": 1717,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/Whydah_Gally"
+    },
+    {
+      "name": "HMS Erebus",
+      "lat": 69.3,
+      "lon": -98.4,
+      "depth": 11,
+      "year": 1848,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/HMS_Erebus"
+    },
+    {
+      "name": "HMS Terror",
+      "lat": 68.8,
+      "lon": -98.9,
+      "depth": 24,
+      "year": 1848,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/HMS_Terror_(1813)"
+    }
+  ]
+}
