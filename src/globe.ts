@@ -42,34 +42,31 @@ async function loadGebcoTexture(cache: Awaited<ReturnType<typeof import('./map/M
   }
 
   const key = cacheKey('gebco', 'world');
-  const cached = await cache.cacheGet<string>(key);
+  const cached = await cache.cacheGet<Blob | ArrayBuffer>(key);
 
-  let imageData: string;
-  if (cached) {
-    imageData = cached.data;
+  let blob: Blob;
+  if (cached && !(cached.data instanceof String)) {
+    blob = cached.data instanceof Blob ? cached.data : new Blob([cached.data]);
   } else {
     // Fetch GEBCO WMS image (low-res world view)
     const url = `${GEBCO_WMS_URL}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&BBOX=-180,-90,180,90&CRS=EPSG:4326&WIDTH=2048&HEIGHT=1024&LAYERS=gebco&FORMAT=image/png&TRANSPARENT=TRUE`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`GEBCO fetch failed: ${res.status}`);
-    imageData = await res.text();
+    blob = await res.blob();
 
-    // Cache the image data
-    await cache.cachePut(key, { data: imageData });
+    // Cache the image data as Blob
+    await cache.cachePut(key, { data: blob });
   }
 
-  // Create texture from cached or fetched data
-  const texture = new THREE.TextureLoader().load(
-    `data:image/png;base64,${imageData}`,
-    (tex) => {
-      tex.needsUpdate = true;
-    },
-    undefined,
-    (err) => {
-      console.warn('GEBCO texture failed:', err);
-      return null;
-    }
-  );
-
-  return texture;
+  try {
+    // Create texture from Blob
+    const url = URL.createObjectURL(blob);
+    const texture = await new THREE.TextureLoader().loadAsync(url);
+    URL.revokeObjectURL(url);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+  } catch (err) {
+    console.warn('GEBCO texture failed:', err);
+    return null;
+  }
 }
