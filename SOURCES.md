@@ -16,6 +16,12 @@ Public, openly licensed layers only. **Do not use TeleGeography Submarine Cable 
 
 - GEBCO (public domain) web map / tiles: https://www.gebco.net/data-products/gebco-web-services/web-map-service
   Cache under the 16 GB LRU. No Cesium ion / Bing / Google persistence.
+- EMODnet Bathymetry WMS: https://ows.emodnet-bathymetry.eu/wms (CC BY 4.0)
+
+## Marine Charts
+
+- NOAA Chart Display WMS: https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer
+- OpenSeaMap seamarks: https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png (ODbL, © OpenStreetMap contributors)
 
 ## Historic landmark cables (routes are ESTIMATE)
 
