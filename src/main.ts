@@ -4,6 +4,7 @@ import { bindOptions } from './ui/options.ts';
 import { ODBL_CREDIT } from './map/OverpassClient.ts';
 import { currentYear, setYear } from './ui/timeline.ts';
 import { createGlobe } from './globe.ts';
+import { renderBuoys, renderDartBuoys } from './buoys.ts';
 
 const cache = bindCache('cable-globe-map');
 
@@ -51,6 +52,10 @@ yearEl.addEventListener('input', () => {
 });
 setYear(Number(yearEl.value));
 
+// Add buoys layers
+await renderBuoys(scene, cache, camera);
+await renderDartBuoys(scene, cache, camera);
+
 document.querySelector('#foot')!.textContent =
-  `${ODBL_CREDIT} · GEBCO (public domain) · EMODnet (CC BY 4.0) · GEM pipelines (CC BY 4.0). No TeleGeography. See SOURCES.md.`;
+  `${ODBL_CREDIT} · GEBCO (public domain) · EMODnet (CC BY 4.0) · GEM pipelines (CC BY 4.0) · NOAA NDBC (public domain). No TeleGeography. See SOURCES.md.`;
 void cache;

@@ -23,6 +23,11 @@ Public, openly licensed layers only. **Do not use TeleGeography Submarine Cable 
 - NOAA Chart Display WMS: https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer
 - OpenSeaMap seamarks: https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png (ODbL, © OpenStreetMap contributors)
 
+## Buoys
+
+- NOAA NDBC active stations XML: https://www.ndbc.noaa.gov/activestations.xml (public domain)
+- NOAA DART tsunami buoys: https://www.ndbc.noaa.gov/dart.dhtml (public domain)
+
 ## Historic landmark cables (routes are ESTIMATE)
 
 Routes should run from documented landing points and follow the shelf, not a pure great circle.
