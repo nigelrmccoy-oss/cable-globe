@@ -3,6 +3,7 @@ import { bindCache } from './map/MapCache.ts';
 import { bindOptions } from './ui/options.ts';
 import { ODBL_CREDIT } from './map/OverpassClient.ts';
 import { currentYear, setYear } from './ui/timeline.ts';
+import { createGlobe } from './globe.ts';
 
 const cache = bindCache('cable-globe-map');
 
@@ -12,11 +13,9 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x02060c);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 20);
 camera.position.set(0, 0, 3.2);
-const globe = new THREE.Mesh(
-  new THREE.SphereGeometry(1, 64, 48),
-  new THREE.MeshPhongMaterial({ color: 0x123a5c, shininess: 8 }),
-);
-scene.add(globe);
+
+const globe = await createGlobe(scene, cache, { radius: 1, segments: 64 });
+
 scene.add(new THREE.AmbientLight(0x6688aa, 0.5));
 const sun = new THREE.DirectionalLight(0xffffff, 0.9);
 sun.position.set(4, 2, 3);
