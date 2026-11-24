@@ -5,6 +5,7 @@ Public, openly licensed layers only. **Do not use TeleGeography Submarine Cable 
 ## Open cable and pipeline layers
 
 - OpenStreetMap `submarine=yes` ways (telecom, power and pipelines are mixed — keep tags). ODbL. © OpenStreetMap contributors. Query via public Overpass mirrors, not the Ontario extract.
+- OpenStreetMap offshore platforms (`man_made=offshore_platform`), subsea pipelines (`man_made=pipeline` + `location=underwater`), underwater power cables (`power=cable` + `location=underwater`), and offshore wind farms (`generator:source=wind`). ODbL. © OpenStreetMap contributors.
 - EMODnet Human Activities, CC BY 4.0 (Dutch telecom removed from some layers). Records:
   - https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de
   - https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc

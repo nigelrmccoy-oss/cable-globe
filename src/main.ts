@@ -6,6 +6,7 @@ import { currentYear, setYear } from './ui/timeline.ts';
 import { createGlobe } from './globe.ts';
 import { renderBuoys, renderDartBuoys } from './buoys.ts';
 import { renderObservatories } from './observatories.ts';
+import { renderOffshorePlatforms, renderSubseaPipelines, renderUnderwaterPowerCables, renderOffshoreWindFarms } from './offshore.ts';
 
 const cache = bindCache('cable-globe-map');
 
@@ -59,6 +60,12 @@ await renderDartBuoys(scene, cache, camera);
 
 // Add observatories layer
 await renderObservatories(scene, cache, camera);
+
+// Add offshore layers
+await renderOffshorePlatforms(scene, cache, camera);
+await renderSubseaPipelines(scene, cache, camera);
+await renderUnderwaterPowerCables(scene, cache, camera);
+await renderOffshoreWindFarms(scene, cache, camera);
 
 document.querySelector('#foot')!.textContent =
   `${ODBL_CREDIT} · GEBCO (public domain) · EMODnet (CC BY 4.0) · GEM pipelines (CC BY 4.0) · NOAA NDBC (public domain) · Ocean Networks Canada (CC BY 4.0) · OOI (CC BY 4.0) · JAMSTEC (CC BY 4.0) · MBARI (CC BY 4.0) · CTBTO (public domain). No TeleGeography. See SOURCES.md.`;
