@@ -28,6 +28,17 @@ Public, openly licensed layers only. **Do not use TeleGeography Submarine Cable 
 - NOAA NDBC active stations XML: https://www.ndbc.noaa.gov/activestations.xml (public domain)
 - NOAA DART tsunami buoys: https://www.ndbc.noaa.gov/dart.dhtml (public domain)
 
+## Ocean Observatories
+
+- Ocean Networks Canada (NEPTUNE, VENUS): https://www.oceannetworks.ca (CC BY 4.0)
+- OOI Regional Cabled Array: https://ooi.oceanobservatories.org (CC BY 4.0)
+- DONET (Japan): https://www.jamstec.go.jp/e/donet/ (CC BY 4.0)
+- MARS (Monterey Bay): https://www.mbari.org/mars/ (CC BY 4.0)
+
+## Hydroacoustic Stations
+
+- CTBTO IMS hydroacoustic stations: https://www.ctbto.org (public domain)
+
 ## Historic landmark cables (routes are ESTIMATE)
 
 Routes should run from documented landing points and follow the shelf, not a pure great circle.
