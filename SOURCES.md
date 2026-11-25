@@ -60,6 +60,15 @@ Routes should run from documented landing points and follow the shelf, not a pur
 - Red Sea, 24 Feb 2024 (AAE-1, Seacom/TGN, EIG; *Rubymar* anchor reports).
 - Baltic, 17–18 Nov 2024 (C-Lion1, BCS East; **no conclusive public proof** the cuts were deliberate).
 
+## Marine Hazards
+
+- NGA Maritime Safety Information broadcast warnings: https://msi.nga.mil/api/publications/broadcast-warn (public domain)
+- NOAA AWOIS / ENC wrecks and obstructions: https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer (public domain)
+- NSIDC Sea Ice Index: https://nsidc.org/data/seaice_index (public domain)
+- NOAA/NASA GIBS AMSRU2 Sea Ice Concentration: https://earthdata.nasa.gov/eosdis/sensor-views/gibs (public domain)
+- OpenStreetMap military danger areas and hazards: ODbL (© OpenStreetMap contributors)
+- NOAA NHC tropical cyclone tracks: https://www.nhc.noaa.gov/CurrentStorms.json (public domain)
+
 ## Not used
 
 TeleGeography maps, databases, KMLs or tile APIs. Any other subscriber cable atlas.
