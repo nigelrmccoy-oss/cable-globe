@@ -72,3 +72,7 @@ Routes should run from documented landing points and follow the shelf, not a pur
 ## Not used
 
 TeleGeography maps, databases, KMLs or tile APIs. Any other subscriber cable atlas.
+
+## Wreck positions
+
+Wreck coordinates from English Wikipedia articles (CC BY-SA 4.0).

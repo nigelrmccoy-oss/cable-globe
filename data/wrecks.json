@@ -134,6 +134,60 @@
       "year": 1848,
       "kind": "ship",
       "source_url": "https://en.wikipedia.org/wiki/HMS_Terror_(1813)"
+    },
+    {
+      "name": "RMS Titanic",
+      "lat": 41.7325,
+      "lon": -49.9469,
+      "depth": 3800,
+      "year": 1912,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic"
+    },
+    {
+      "name": "RMS Lusitania",
+      "lat": 51.25,
+      "lon": -9.5333,
+      "depth": 93,
+      "year": 1915,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/RMS_Lusitania"
+    },
+    {
+      "name": "Bismarck",
+      "lat": 48.1,
+      "lon": -16.1333,
+      "depth": 4791,
+      "year": 1941,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/German_battleship_Bismarck"
+    },
+    {
+      "name": "SS Edmund Fitzgerald",
+      "lat": 46.999,
+      "lon": -85.106,
+      "depth": 160,
+      "year": 1975,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/SS_Edmund_Fitzgerald"
+    },
+    {
+      "name": "SS Andrea Doria",
+      "lat": 39.9667,
+      "lon": -69.8833,
+      "depth": 75,
+      "year": 1956,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/SS_Andrea_Doria"
+    },
+    {
+      "name": "Endurance",
+      "lat": -68.7833,
+      "lon": -48.8333,
+      "depth": 3280,
+      "year": 1915,
+      "kind": "ship",
+      "source_url": "https://en.wikipedia.org/wiki/Endurance_(1912_ship)"
     }
   ]
 }
