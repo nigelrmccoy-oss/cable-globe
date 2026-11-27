@@ -70,6 +70,13 @@ interface OsmCableFeature {
   geometry: GeoJSONGeometry;
 }
 
+interface EmodnetFeature {
+  type: 'telecom' | 'power' | 'pipeline' | 'unknown';
+  name?: string;
+  tags: Record<string, string>;
+  geometry: GeoJSONGeometry;
+}
+
 function parseOsmSubmarine(geojson: GeoJSON): OsmCableFeature[] {
   const features: OsmCableFeature[] = [];
 
@@ -98,6 +105,42 @@ function parseOsmSubmarine(geojson: GeoJSON): OsmCableFeature[] {
     features.push({
       type,
       name: tags['name'],
+      tags,
+      geometry: f.geometry,
+    });
+  }
+
+  return features;
+}
+
+function parseEmodnet(geojson: GeoJSON): EmodnetFeature[] {
+  const features: EmodnetFeature[] = [];
+
+  for (const f of geojson.features) {
+    if (f.geometry?.type !== 'LineString') continue;
+
+    let type: EmodnetFeature['type'] = 'unknown';
+    const tags: Record<string, string> = {};
+
+    // Copy all tags
+    if (f.properties) {
+      for (const [k, v] of Object.entries(f.properties)) {
+        tags[k] = String(v);
+      }
+    }
+
+    // Classify by EMODnet tags
+    if (tags['ACTIVITY'] === 'Power cable') {
+      type = 'power';
+    } else if (tags['ACTIVITY'] === 'Pipeline') {
+      type = 'pipeline';
+    } else if (tags['ACTIVITY'] === 'Telecom cable') {
+      type = 'telecom';
+    }
+
+    features.push({
+      type,
+      name: tags['NAME'] || tags['name'],
       tags,
       geometry: f.geometry,
     });
@@ -253,6 +296,61 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
 
         const points: THREE.Vector3[] = [];
         for (const [lon, lat] of cable.geometry.coordinates) {
+          const phi = (90 - lat) * (Math.PI / 180);
+          const theta = (lon + 180) * (Math.PI / 180);
+          points.push(new THREE.Vector3().setFromSphericalCoords(1, phi, theta));
+        }
+
+        const geometry = new THREE.BufferGeometry().setFromPoints(points);
+        const line = new THREE.Line(geometry, material);
+        scene.add(line);
+      }
+    },
+  });
+
+  addLayerToggle({
+    name: 'EMODnet Human Activities',
+    enabled: false,
+    attribution: 'EMODnet Human Activities © EMODnet',
+    render: async () => {
+      // Load from file or use demo data
+      let geojson: GeoJSON;
+      try {
+        const res = await fetch('/data/emodnet-human-activities.json');
+        if (res.ok) {
+          geojson = await res.json();
+        } else {
+          console.warn('EMODnet data not found, using empty dataset');
+          geojson = {
+            type: 'FeatureCollection',
+            features: [],
+            attribution: 'EMODnet Human Activities © EMODnet'
+          };
+        }
+      } catch {
+        console.warn('EMODnet data load failed, using empty dataset');
+        geojson = {
+          type: 'FeatureCollection',
+          features: [],
+          attribution: 'EMODnet Human Activities © EMODnet'
+        };
+      }
+
+      const features = parseEmodnet(geojson);
+
+      // Render features on the globe
+      for (const feature of features) {
+        const color = feature.type === 'telecom' ? 0x0000ff :
+                     feature.type === 'power' ? 0xffff00 :
+                     feature.type === 'pipeline' ? 0xff0000 : 0x888888;
+
+        const material = new THREE.LineBasicMaterial({
+          color,
+          linewidth: 2,
+        });
+
+        const points: THREE.Vector3[] = [];
+        for (const [lon, lat] of feature.geometry.coordinates) {
           const phi = (90 - lat) * (Math.PI / 180);
           const theta = (lon + 180) * (Math.PI / 180);
           points.push(new THREE.Vector3().setFromSphericalCoords(1, phi, theta));
