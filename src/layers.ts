@@ -1,6 +1,23 @@
 import * as THREE from 'three';
 import { cacheKey, mayPersist } from './map/MapCache.ts';
 
+interface GeoJSON {
+  type: 'FeatureCollection';
+  features: GeoJSONFeature[];
+  attribution?: string;
+}
+
+interface GeoJSONFeature {
+  type: 'Feature';
+  properties?: Record<string, any>;
+  geometry: GeoJSONGeometry;
+}
+
+interface GeoJSONGeometry {
+  type: 'LineString';
+  coordinates: [number, number][];
+}
+
 interface LayerToggle {
   name: string;
   enabled: boolean;
@@ -16,6 +33,77 @@ export function addLayerToggle(toggle: LayerToggle): void {
 
 export function getLayers(): LayerToggle[] {
   return layers;
+}
+
+/** Sample OSM submarine cables for demonstration (not the full world network) */
+export function demoOsmCables(): GeoJSON {
+  return {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: {
+          submarine: 'yes',
+          name: 'TAT-1 (sample)',
+          'operator:telecom': 'AT&T, Cable & Wireless',
+          'start_date': '1956-09-25',
+          'end_date': null,
+          'capacity': '36 voice channels',
+          'length': 'ESTIMATE: ~4000 km'
+        },
+        geometry: {
+          type: 'LineString',
+          coordinates: [
+            [-5.25, 56.45], [-52.7, 47.58]
+          ]
+        }
+      }
+    ],
+    attribution: '© OpenStreetMap contributors'
+  };
+}
+
+interface OsmCableFeature {
+  type: 'telecom' | 'power' | 'pipeline' | 'unknown';
+  name?: string;
+  tags: Record<string, string>;
+  geometry: GeoJSONGeometry;
+}
+
+function parseOsmSubmarine(geojson: GeoJSON): OsmCableFeature[] {
+  const features: OsmCableFeature[] = [];
+
+  for (const f of geojson.features) {
+    if (f.geometry?.type !== 'LineString') continue;
+
+    let type: OsmCableFeature['type'] = 'unknown';
+    const tags: Record<string, string> = {};
+
+    // Copy all tags
+    if (f.properties) {
+      for (const [k, v] of Object.entries(f.properties)) {
+        tags[k] = String(v);
+      }
+    }
+
+    // Classify by tags
+    if (tags['power'] === 'cable' && tags['location'] === 'underwater') {
+      type = 'power';
+    } else if (tags['man_made'] === 'pipeline' && tags['location'] === 'underwater') {
+      type = 'pipeline';
+    } else if (tags['telecom'] === 'cable' || tags['submarine'] === 'yes') {
+      type = 'telecom';
+    }
+
+    features.push({
+      type,
+      name: tags['name'],
+      tags,
+      geometry: f.geometry,
+    });
+  }
+
+  return features;
 }
 
 async function loadEmodnetTexture(cache: Awaited<ReturnType<typeof import('./map/MapCache.ts').bindCache>>): Promise<THREE.Texture | null> {
@@ -129,6 +217,51 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
     render: async () => {
       await loadOpenSeaMap(cache);
       // Tile-based rendering would be implemented here
+    },
+  });
+
+  addLayerToggle({
+    name: 'OSM Submarine Cables',
+    enabled: false,
+    attribution: '© OpenStreetMap contributors',
+    render: async () => {
+      // Load from file or use demo data
+      let geojson: GeoJSON;
+      try {
+        const res = await fetch('/data/osm-submarine.json');
+        if (res.ok) {
+          geojson = await res.json();
+        } else {
+          geojson = demoOsmCables();
+        }
+      } catch {
+        geojson = demoOsmCables();
+      }
+
+      const cables = parseOsmSubmarine(geojson);
+
+      // Render cables on the globe
+      for (const cable of cables) {
+        const color = cable.type === 'telecom' ? 0x0000ff :
+                     cable.type === 'power' ? 0xffff00 :
+                     cable.type === 'pipeline' ? 0xff0000 : 0x888888;
+
+        const material = new THREE.LineBasicMaterial({
+          color,
+          linewidth: 2,
+        });
+
+        const points: THREE.Vector3[] = [];
+        for (const [lon, lat] of cable.geometry.coordinates) {
+          const phi = (90 - lat) * (Math.PI / 180);
+          const theta = (lon + 180) * (Math.PI / 180);
+          points.push(new THREE.Vector3().setFromSphericalCoords(1, phi, theta));
+        }
+
+        const geometry = new THREE.BufferGeometry().setFromPoints(points);
+        const line = new THREE.Line(geometry, material);
+        scene.add(line);
+      }
     },
   });
 }
