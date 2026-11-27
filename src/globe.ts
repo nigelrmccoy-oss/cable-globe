@@ -1,11 +1,13 @@
 import * as THREE from 'three';
 import { cacheKey, mayPersist } from './map/MapCache.ts';
 
-const GEBCO_WMS_URL = 'https://wms.gebco.net/mapserv?layer=gebco';
+const GEBCO_WMS_URL = 'https://wms.gebco.net/mapserv?layer=GEBCO_LATEST';
 
 interface GlobeOptions {
   radius?: number;
   segments?: number;
+  camera?: THREE.Camera;
+  renderer?: THREE.WebGLRenderer;
 }
 
 export async function createGlobe(scene: THREE.Scene, cache: Awaited<ReturnType<typeof import('./map/MapCache.ts').bindCache>>, options: GlobeOptions = {}): Promise<THREE.Mesh> {
@@ -33,6 +35,11 @@ export async function createGlobe(scene: THREE.Scene, cache: Awaited<ReturnType<
     console.warn('GEBCO not loaded:', err);
   }
 
+  // Set up depth readout if camera and renderer are provided
+  if (options.camera && options.renderer) {
+    setupDepthReadout(scene, cache, options.camera, options.renderer, globe);
+  }
+
   return globe;
 }
 
@@ -49,7 +56,7 @@ async function loadGebcoTexture(cache: Awaited<ReturnType<typeof import('./map/M
     blob = cached.data instanceof Blob ? cached.data : new Blob([cached.data]);
   } else {
     // Fetch GEBCO WMS image (low-res world view)
-    const url = `${GEBCO_WMS_URL}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&BBOX=-180,-90,180,90&CRS=EPSG:4326&WIDTH=2048&HEIGHT=1024&LAYERS=gebco&FORMAT=image/png&TRANSPARENT=TRUE`;
+    const url = `${GEBCO_WMS_URL}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&BBOX=-180,-90,180,90&CRS=EPSG:4326&WIDTH=2048&HEIGHT=1024&LAYERS=GEBCO_LATEST&FORMAT=image/png&TRANSPARENT=TRUE`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`GEBCO fetch failed: ${res.status}`);
     blob = await res.blob();
@@ -67,6 +74,90 @@ async function loadGebcoTexture(cache: Awaited<ReturnType<typeof import('./map/M
     return texture;
   } catch (err) {
     console.warn('GEBCO texture failed:', err);
+    return null;
+  }
+}
+
+function setupDepthReadout(
+  scene: THREE.Scene,
+  cache: Awaited<ReturnType<typeof import('./map/MapCache.ts').bindCache>>,
+  camera: THREE.Camera,
+  renderer: THREE.WebGLRenderer,
+  globe: THREE.Mesh
+): void {
+  const raycaster = new THREE.Raycaster();
+  const mouse = new THREE.Vector2();
+
+  // Create depth readout element
+  let readout = document.getElementById('depth-readout');
+  if (!readout) {
+    readout = document.createElement('div');
+    readout.id = 'depth-readout';
+    readout.style.position = 'absolute';
+    readout.style.bottom = '20px';
+    readout.style.left = '20px';
+    readout.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
+    readout.style.color = 'white';
+    readout.style.padding = '8px 12px';
+    readout.style.borderRadius = '4px';
+    readout.style.fontSize = '14px';
+    readout.style.fontFamily = 'sans-serif';
+    readout.style.pointerEvents = 'none';
+    readout.style.zIndex = '1000';
+    readout.style.display = 'none';
+    document.body.appendChild(readout);
+  }
+
+  // Handle click on renderer
+  renderer.domElement.addEventListener('click', async (event) => {
+    // Convert mouse position to normalized device coordinates
+    mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+    // Raycast from camera through mouse position
+    raycaster.setFromCamera(mouse, camera);
+    const intersects = raycaster.intersectObject(globe);
+
+    if (intersects.length > 0) {
+      const point = intersects[0].point;
+      const lat = 90 - (Math.acos(point.y) * 180 / Math.PI);
+      const lon = ((Math.atan2(point.z, point.x) * 180 / Math.PI) + 360) % 360;
+
+      // Get depth from GEBCO
+      const depth = await getDepthAtCoordinates(cache, lat, lon);
+      if (depth !== null) {
+        readout.textContent = `Depth: ${depth.toFixed(0)} m (approx., GEBCO 2024)`;
+        readout.style.display = 'block';
+      } else {
+        readout.style.display = 'none';
+      }
+    } else {
+      readout.style.display = 'none';
+    }
+  });
+}
+
+async function getDepthAtCoordinates(
+  cache: Awaited<ReturnType<typeof import('./map/MapCache.ts').bindCache>>,
+  lat: number,
+  lon: number
+): Promise<number | null> {
+  try {
+    const url = `${GEBCO_WMS_URL}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&BBOX=${lon - 0.01},${lat - 0.01},${lon + 0.01},${lat + 0.01}&CRS=EPSG:4326&WIDTH=256&HEIGHT=256&LAYERS=GEBCO_LATEST&QUERY_LAYERS=GEBCO_LATEST&INFO_FORMAT=text/plain&FEATURE_COUNT=1&I=128&J=128`;
+    const res = await fetch(url);
+    if (!res.ok) return null;
+
+    const text = await res.text();
+    // Parse the depth value from the response
+    // GEBCO GetFeatureInfo returns values like "depth: -3245.0"
+    const match = text.match(/depth:\s*([-\d.]+)/i);
+    if (match) {
+      const depth = parseFloat(match[1]);
+      return depth >= 0 ? -depth : depth; // Ensure positive depth
+    }
+    return null;
+  } catch (err) {
+    console.warn('Failed to get depth:', err);
     return null;
   }
 }

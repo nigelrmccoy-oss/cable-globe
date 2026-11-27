@@ -15,7 +15,7 @@ Public, openly licensed layers only. **Do not use TeleGeography Submarine Cable 
 
 ## Bathymetry
 
-- GEBCO (public domain) web map / tiles: https://www.gebco.net/data-products/gebco-web-services/web-map-service
+- GEBCO 2024 (public domain-like, attribution required) web map / tiles: https://www.gebco.net/data-products/gebco-web-services/web-map-service
   Cache under the 16 GB LRU. No Cesium ion / Bing / Google persistence.
 - EMODnet Bathymetry WMS: https://ows.emodnet-bathymetry.eu/wms (CC BY 4.0)
 

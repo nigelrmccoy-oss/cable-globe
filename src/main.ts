@@ -18,7 +18,7 @@ scene.background = new THREE.Color(0x02060c);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 20);
 camera.position.set(0, 0, 3.2);
 
-const globe = await createGlobe(scene, cache, { radius: 1, segments: 64 });
+const globe = await createGlobe(scene, cache, { radius: 1, segments: 64, camera, renderer });
 
 scene.add(new THREE.AmbientLight(0x6688aa, 0.5));
 const sun = new THREE.DirectionalLight(0xffffff, 0.9);
