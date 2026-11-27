@@ -2,15 +2,21 @@
 import * as THREE from 'three';
 import wreckWikiData from '../data/wreck_wiki.json';
 
-// Type for wreck data (local definition since we can't import from './wrecks')
-interface Wreck {
-  id?: string;
-  name?: string;
+// Type for wreck data from wrecks.json
+export interface Wreck {
+  name: string;
   lat: number;
   lon: number;
   depth?: number | null;
-  sunk_date?: string;
+  year?: number;
+  kind?: string;
+  source_url?: string;
+  navy?: string;
   lives_lost?: number | null;
+  sunk_date?: string;
+  found_date?: string;
+  id?: string;
+  coord_note?: string;
 }
 
 // Type for Wikipedia wreck data
@@ -133,7 +139,7 @@ export function createWreckPin(
       raycaster.setFromCamera(mouse, camera);
       const intersects = raycaster.intersectObject(pin);
       if (intersects.length > 0 && wiki) {
-        showSummaryCard(wiki);
+        showSummaryCard(wiki, wreck);
       }
     }
 
@@ -152,7 +158,7 @@ export function createWreckPin(
 }
 
 // Show summary card on click
-function showSummaryCard(wiki: WreckWiki) {
+function showSummaryCard(wiki: WreckWiki, wreck: Wreck) {
   let card = document.getElementById('wreck-summary-card');
   if (!card) {
     card = document.createElement('div');
@@ -175,11 +181,13 @@ function showSummaryCard(wiki: WreckWiki) {
 
   card.innerHTML = `
     <h2>${escapeHtml(wiki.name)}</h2>
-    <p><em>${escapeHtml(wiki.kind)}</em></p>
+    <p><em>${wreck.kind || wiki.kind}</em></p>
+    ${wreck.navy ? `<p><strong>Navy:</strong> ${escapeHtml(wreck.navy)}</p>` : ''}
+    ${wreck.year ? `<p><strong>Year:</strong> ${wreck.year}</p>` : ''}
     <p><strong>Sunk:</strong> ${escapeHtml(wiki.sunk_date)}<br>
     ${wiki.found_date ? `<strong>Found:</strong> ${escapeHtml(wiki.found_date)}<br>` : ''}
-    ${wiki.depth_m !== null ? `<strong>Depth:</strong> ${wiki.depth_m} m<br>` : ''}
-    ${wiki.lives_lost !== null ? `<strong>Lives lost:</strong> ${wiki.lives_lost}<br>` : ''}</p>
+    ${wreck.depth !== null ? `<strong>Depth:</strong> ${wreck.depth} m<br>` : ''}
+    ${wreck.lives_lost !== null ? `<strong>Lives lost:</strong> ${wreck.lives_lost}<br>` : ''}</p>
     <p>${escapeHtml(wiki.summary)}</p>
     <p><small>Source: Wikipedia (offline copy)</small></p>
     <button id="close-summary-card" style="margin-top: 10px; padding: 8px 16px; background: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; cursor: pointer;">Close</button>

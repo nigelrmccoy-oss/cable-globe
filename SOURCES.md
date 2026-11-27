@@ -75,4 +75,17 @@ TeleGeography maps, databases, KMLs or tile APIs. Any other subscriber cable atl
 
 ## Wreck positions
 
-Wreck coordinates from English Wikipedia articles (CC BY-SA 4.0).
+Wreck coordinates from English Wikipedia articles (CC BY-SA 4.0):
+- Ship wrecks: various articles
+- Submarine wrecks:
+  - USS Thresher: https://en.wikipedia.org/wiki/USS_Thresher_(SSN-593)
+  - USS Scorpion: https://en.wikipedia.org/wiki/USS_Scorpion_(SSN-589)
+  - K-141 Kursk: https://en.wikipedia.org/wiki/Russian_submarine_Kursk
+  - K-278 Komsomolets: https://en.wikipedia.org/wiki/Russian_submarine_Komsomolets
+  - K-129: https://en.wikipedia.org/wiki/Soviet_submarine_K-129
+  - ARA San Juan: https://en.wikipedia.org/wiki/ARA_San_Juan_(S-42)
+  - KRI Nanggala: https://en.wikipedia.org/wiki/Indonesian_submarine_Nanggala
+  - INS Dakar: https://en.wikipedia.org/wiki/INS_Dakar
+  - Minerve: https://en.wikipedia.org/wiki/French_submarine_Minerve
+  - HMS Affray: https://en.wikipedia.org/wiki/HMS_Affray_(P421)
+  - Titan submersible: https://en.wikipedia.org/wiki/2023_Titan_submersible_explosion
