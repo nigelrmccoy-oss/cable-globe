@@ -77,6 +77,13 @@ interface EmodnetFeature {
   geometry: GeoJSONGeometry;
 }
 
+interface GemPipelineFeature {
+  type: 'pipeline';
+  name?: string;
+  tags: Record<string, string>;
+  geometry: GeoJSONGeometry;
+}
+
 function parseOsmSubmarine(geojson: GeoJSON): OsmCableFeature[] {
   const features: OsmCableFeature[] = [];
 
@@ -141,6 +148,32 @@ function parseEmodnet(geojson: GeoJSON): EmodnetFeature[] {
     features.push({
       type,
       name: tags['NAME'] || tags['name'],
+      tags,
+      geometry: f.geometry,
+    });
+  }
+
+  return features;
+}
+
+function parseGemPipelines(geojson: GeoJSON): GemPipelineFeature[] {
+  const features: GemPipelineFeature[] = [];
+
+  for (const f of geojson.features) {
+    if (f.geometry?.type !== 'LineString') continue;
+
+    const tags: Record<string, string> = {};
+
+    // Copy all tags
+    if (f.properties) {
+      for (const [k, v] of Object.entries(f.properties)) {
+        tags[k] = String(v);
+      }
+    }
+
+    features.push({
+      type: 'pipeline',
+      name: tags['name'] || tags['NAME'],
       tags,
       geometry: f.geometry,
     });
@@ -351,6 +384,57 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
 
         const points: THREE.Vector3[] = [];
         for (const [lon, lat] of feature.geometry.coordinates) {
+          const phi = (90 - lat) * (Math.PI / 180);
+          const theta = (lon + 180) * (Math.PI / 180);
+          points.push(new THREE.Vector3().setFromSphericalCoords(1, phi, theta));
+        }
+
+        const geometry = new THREE.BufferGeometry().setFromPoints(points);
+        const line = new THREE.Line(geometry, material);
+        scene.add(line);
+      }
+    },
+  });
+
+  addLayerToggle({
+    name: 'GEM Pipelines',
+    enabled: false,
+    attribution: 'GEM GOIT/GGIT (CC BY 4.0)',
+    render: async () => {
+      // Load from file or use empty dataset
+      let geojson: GeoJSON;
+      try {
+        const res = await fetch('/data/gem-pipelines.json');
+        if (res.ok) {
+          geojson = await res.json();
+        } else {
+          console.warn('GEM pipelines data not found, using empty dataset');
+          geojson = {
+            type: 'FeatureCollection',
+            features: [],
+            attribution: 'GEM GOIT/GGIT (CC BY 4.0)'
+          };
+        }
+      } catch {
+        console.warn('GEM pipelines data load failed, using empty dataset');
+        geojson = {
+          type: 'FeatureCollection',
+          features: [],
+          attribution: 'GEM GOIT/GGIT (CC BY 4.0)'
+        };
+      }
+
+      const pipelines = parseGemPipelines(geojson);
+
+      // Render pipelines on the globe (orange color for pipelines)
+      for (const pipeline of pipelines) {
+        const material = new THREE.LineBasicMaterial({
+          color: 0xffa500, // Orange for pipelines
+          linewidth: 2,
+        });
+
+        const points: THREE.Vector3[] = [];
+        for (const [lon, lat] of pipeline.geometry.coordinates) {
           const phi = (90 - lat) * (Math.PI / 180);
           const theta = (lon + 180) * (Math.PI / 180);
           points.push(new THREE.Vector3().setFromSphericalCoords(1, phi, theta));
