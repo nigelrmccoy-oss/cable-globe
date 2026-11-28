@@ -5,6 +5,7 @@ interface GeoJSON {
   type: 'FeatureCollection';
   features: GeoJSONFeature[];
   attribution?: string;
+  coverage?: string;
 }
 
 interface GeoJSONFeature {
@@ -79,6 +80,13 @@ interface EmodnetFeature {
 
 interface GemPipelineFeature {
   type: 'pipeline';
+  name?: string;
+  tags: Record<string, string>;
+  geometry: GeoJSONGeometry;
+}
+
+interface NoaaCadastreFeature {
+  type: 'telecom' | 'power' | 'pipeline' | 'unknown';
   name?: string;
   tags: Record<string, string>;
   geometry: GeoJSONGeometry;
@@ -174,6 +182,43 @@ function parseGemPipelines(geojson: GeoJSON): GemPipelineFeature[] {
     features.push({
       type: 'pipeline',
       name: tags['name'] || tags['NAME'],
+      tags,
+      geometry: f.geometry,
+    });
+  }
+
+  return features;
+}
+
+function parseNoaaCadastre(geojson: GeoJSON): NoaaCadastreFeature[] {
+  const features: NoaaCadastreFeature[] = [];
+
+  for (const f of geojson.features) {
+    if (f.geometry?.type !== 'LineString') continue;
+
+    let type: NoaaCadastreFeature['type'] = 'unknown';
+    const tags: Record<string, string> = {};
+
+    // Copy all tags
+    if (f.properties) {
+      for (const [k, v] of Object.entries(f.properties)) {
+        tags[k] = String(v);
+      }
+    }
+
+    // Classify by NOAA Cadastre tags
+    // NOAA data typically has a 'TYPE' or 'CABLE_TYPE' field
+    if (tags['TYPE'] === 'Telecom' || tags['CABLE_TYPE'] === 'telecom') {
+      type = 'telecom';
+    } else if (tags['TYPE'] === 'Power' || tags['CABLE_TYPE'] === 'power') {
+      type = 'power';
+    } else if (tags['TYPE'] === 'Pipeline' || tags['CABLE_TYPE'] === 'pipeline') {
+      type = 'pipeline';
+    }
+
+    features.push({
+      type,
+      name: tags['NAME'] || tags['name'],
       tags,
       geometry: f.geometry,
     });
@@ -435,6 +480,61 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
 
         const points: THREE.Vector3[] = [];
         for (const [lon, lat] of pipeline.geometry.coordinates) {
+          const phi = (90 - lat) * (Math.PI / 180);
+          const theta = (lon + 180) * (Math.PI / 180);
+          points.push(new THREE.Vector3().setFromSphericalCoords(1, phi, theta));
+        }
+
+        const geometry = new THREE.BufferGeometry().setFromPoints(points);
+        const line = new THREE.Line(geometry, material);
+        scene.add(line);
+      }
+    },
+  });
+
+  addLayerToggle({
+    name: 'NOAA Marine Cadastre (US waters)',
+    enabled: false,
+    attribution: 'NOAA Marine Cadastre (public domain)',
+    render: async () => {
+      // Load from file or use empty dataset
+      let geojson: GeoJSON;
+      try {
+        const res = await fetch('/data/noaa-cadastre.json');
+        if (res.ok) {
+          geojson = await res.json();
+        } else {
+          console.warn('NOAA Cadastre data not found, using empty dataset');
+          geojson = {
+            type: 'FeatureCollection',
+            features: [],
+            attribution: 'NOAA Marine Cadastre (public domain)'
+          };
+        }
+      } catch {
+        console.warn('NOAA Cadastre data load failed, using empty dataset');
+        geojson = {
+          type: 'FeatureCollection',
+          features: [],
+          attribution: 'NOAA Marine Cadastre (public domain)'
+        };
+      }
+
+      const cables = parseNoaaCadastre(geojson);
+
+      // Render cables on the globe
+      for (const cable of cables) {
+        const color = cable.type === 'telecom' ? 0x0000ff :
+                     cable.type === 'power' ? 0xffff00 :
+                     cable.type === 'pipeline' ? 0xff0000 : 0x888888;
+
+        const material = new THREE.LineBasicMaterial({
+          color,
+          linewidth: 2,
+        });
+
+        const points: THREE.Vector3[] = [];
+        for (const [lon, lat] of cable.geometry.coordinates) {
           const phi = (90 - lat) * (Math.PI / 180);
           const theta = (lon + 180) * (Math.PI / 180);
           points.push(new THREE.Vector3().setFromSphericalCoords(1, phi, theta));
