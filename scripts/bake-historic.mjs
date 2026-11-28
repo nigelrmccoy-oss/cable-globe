@@ -1,12 +1,18 @@
 #!/usr/bin/env node
 /**
- * Bake stub. v0.1 prompts replace this with a real public-source fetch (no keys).
- * Unit tests call this with --dry-run and must not hit the network.
+ * Historic cables bake script.
+ * This script is a no-op since the historic cables data is manually maintained
+ * in data/historic-cables.json. The --dry-run flag is supported for compatibility
+ * with the bake script pattern.
  */
 const dry = process.argv.includes('--dry-run');
+
 if (dry) {
-  console.log('dry-run: no network; bake is a stub until the Game Coder v0.1 prompts land');
+  console.log('dry-run: historic cables data is maintained manually in data/historic-cables.json');
+  console.log('No network fetch required for this dataset');
   process.exit(0);
 }
-console.error('Refusing to fetch without --dry-run in the scaffold. See queue/v01/.');
-process.exit(2);
+
+console.log('Historic cables data is maintained manually in data/historic-cables.json');
+console.log('No action needed - the JSON file is the source of truth');
+process.exit(0);

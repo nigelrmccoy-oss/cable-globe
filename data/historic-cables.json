@@ -4,182 +4,116 @@
     {
       "type": "Feature",
       "properties": {
-        "name": "Dover",
-        "country": "United Kingdom",
-        "cable_id": "dover-calais-1850",
-        "precision": "approximate (town/bay level)",
-        "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        "name": "Dover–Calais (failed)",
+        "inServiceFrom": 1850,
+        "inServiceTo": 1850,
+        "capacityNote": "First attempt, failed within a day",
+        "estimate": true,
+        "status": "failed-early",
+        "source": "https://atlantic-cable.com/cable-1850-dover-calais/index.htm"
       },
       "geometry": {
-        "type": "Point",
-        "coordinates": [1.31342, 51.12513]
+        "type": "LineString",
+        "coordinates": [
+          [1.31342, 51.12513],
+          [1.58341, 50.8711]
+        ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "name": "Cap Gris-Nez",
-        "country": "France",
-        "cable_id": "dover-calais-1850",
-        "precision": "approximate (town/bay level)",
-        "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        "name": "Dover–Calais (lasting)",
+        "inServiceFrom": 1851,
+        "inServiceTo": null,
+        "capacityNote": "First lasting Channel cable",
+        "estimate": true,
+        "status": "in-service",
+        "source": "https://atlantic-cable.com/cable-1850-dover-calais/index.htm"
       },
       "geometry": {
-        "type": "Point",
-        "coordinates": [1.58341, 50.8711]
+        "type": "LineString",
+        "coordinates": [
+          [1.37116, 51.14036],
+          [1.75371, 50.9458]
+        ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "name": "South Foreland (Dover)",
-        "country": "United Kingdom",
-        "cable_id": "dover-calais-1851",
-        "precision": "approximate (town/bay level)",
-        "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        "name": "1858 Transatlantic",
+        "inServiceFrom": 1858,
+        "inServiceTo": 1858,
+        "capacityNote": "Weeks only",
+        "estimate": true,
+        "status": "failed-early",
+        "source": "https://atlantic-cable.com/cable-1858-valentia-heart.htm"
       },
       "geometry": {
-        "type": "Point",
-        "coordinates": [1.37116, 51.14036]
+        "type": "LineString",
+        "coordinates": [
+          [-10.35577, 51.90805],
+          [-52.78082, 47.31055]
+        ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "name": "Sangatte",
-        "country": "France",
-        "cable_id": "dover-calais-1851",
-        "precision": "approximate (town/bay level)",
-        "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        "name": "1866 Transatlantic",
+        "inServiceFrom": 1866,
+        "inServiceTo": null,
+        "capacityNote": "First lasting Atlantic cable",
+        "estimate": true,
+        "status": "in-service",
+        "source": "https://atlantic-cable.com/cable-1866-valentia-heart.htm"
       },
       "geometry": {
-        "type": "Point",
-        "coordinates": [1.75371, 50.9458]
+        "type": "LineString",
+        "coordinates": [
+          [-10.35577, 51.90805],
+          [-53.36424, 47.87071]
+        ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "name": "Valentia Island",
-        "country": "Ireland",
-        "cable_id": "transatlantic-1858",
-        "precision": "approximate (town/bay level)",
-        "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        "name": "TAT-1",
+        "inServiceFrom": 1956,
+        "inServiceTo": null,
+        "capacityNote": "36 voice channels",
+        "estimate": true,
+        "status": "retired",
+        "source": "https://atlantic-cable.com/cable-1956-tat-1.htm"
       },
       "geometry": {
-        "type": "Point",
-        "coordinates": [-10.35577, 51.90805]
+        "type": "LineString",
+        "coordinates": [
+          [-5.52891, 56.37786],
+          [-53.96464, 48.16799]
+        ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "name": "Bay of Bulls, Trinity Bay",
-        "country": "Newfoundland",
-        "cable_id": "transatlantic-1858",
-        "precision": "approximate (town/bay level)",
-        "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        "name": "TAT-8",
+        "inServiceFrom": 1988,
+        "inServiceTo": null,
+        "capacityNote": "280 Mbit/s, ~40,000 channels",
+        "estimate": true,
+        "status": "retired",
+        "source": "https://atlantic-cable.com/cable-1988-tat-8.htm"
       },
       "geometry": {
-        "type": "Point",
-        "coordinates": [-52.78082, 47.31055]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Foilhommerum Bay, Valentia Island",
-        "country": "Ireland",
-        "cable_id": "transatlantic-1866",
-        "precision": "unknown"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [0, 0]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Heart's Content",
-        "country": "Newfoundland",
-        "cable_id": "transatlantic-1866",
-        "precision": "approximate (town/bay level)",
-        "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [-53.36424, 47.87071]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Gallanach Bay, Kerrera, near Oban",
-        "country": "Scotland",
-        "cable_id": "tat-1",
-        "precision": "approximate (town/bay level)",
-        "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [-5.52891, 56.37786]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Clarenville",
-        "country": "Newfoundland",
-        "cable_id": "tat-1",
-        "precision": "approximate (town/bay level)",
-        "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [-53.96464, 48.16799]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Tuckerton",
-        "country": "United States",
-        "cable_id": "tat-8",
-        "precision": "approximate (town/bay level)",
-        "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [-74.33812, 39.60351]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Widemouth Bay",
-        "country": "United Kingdom",
-        "cable_id": "tat-8",
-        "precision": "approximate (town/bay level)",
-        "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [-4.5537, 50.79194]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Penmarch",
-        "country": "France",
-        "cable_id": "tat-8",
-        "precision": "approximate (town/bay level)",
-        "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [-4.33777, 47.8126]
+        "type": "LineString",
+        "coordinates": [
+          [-4.5537, 50.79194],
+          [-4.33777, 47.8126],
+          [-74.33812, 39.60351]
+        ]
       }
     }
   ],
