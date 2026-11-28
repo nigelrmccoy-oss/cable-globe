@@ -10,6 +10,7 @@ import { renderObservatories } from './observatories.ts';
 import { renderOffshorePlatforms, renderSubseaPipelines, renderUnderwaterPowerCables, renderOffshoreWindFarms } from './offshore.ts';
 import { setupHazards } from './hazards.ts';
 import { getWrecksLayer } from './wrecks.ts';
+import { applyScenario, clearScenario, getCurrentScenario, isScenarioActive } from './scenarios.ts';
 
 const cache = bindCache('cable-globe-map');
 
@@ -51,9 +52,12 @@ const yearEl = document.querySelector<HTMLInputElement>('#year')!;
 const yearVal = document.querySelector('#yearVal')!;
 const kpiYear = document.querySelector('#kpiYear')!;
 const kpiHistoric = document.querySelector('#kpiHistoric')!;
+const kpiScenario = document.querySelector('#kpiScenario')!;
 
 yearEl.addEventListener('input', () => {
-  setYear(Number(yearEl.value));
+  if (!isScenarioActive()) {
+    setYear(Number(yearEl.value));
+  }
 });
 
 setYear(Number(yearEl.value));
@@ -69,6 +73,7 @@ const handleYearChange = (newYear: number) => {
   kpiYear.textContent = String(newYear);
   updateHistoricCablesVisibility(newYear);
   updateHistoricCount();
+  updateScenarioDisplay();
 };
 setYearChanged(handleYearChange);
 
@@ -98,6 +103,38 @@ document.querySelector('#foot')!.textContent =
   `${ODBL_CREDIT} · GEBCO (public domain) · EMODnet (CC BY 4.0) · GEM pipelines (CC BY 4.0) · NOAA NDBC (public domain) · Ocean Networks Canada (CC BY 4.0) · OOI (CC BY 4.0) · JAMSTEC (CC BY 4.0) · MBARI (CC BY 4.0) · CTBTO (public domain) · NGA MSI (public domain) · NOAA AWOIS (public domain) · NSIDC (public domain) · NOAA GIBS (public domain) · Wrecks: Wikipedia (CC BY-SA 4.0). No TeleGeography. See SOURCES.md.`;
 void cache;
 
+// Scenario controls
+const scenarioBtn = document.querySelector<HTMLButtonElement>('#scenarioBtn')!;
+const scenarioPanel = document.querySelector<HTMLElement>('#scenarioPanel')!;
+const scenarioTongaBtn = document.querySelector<HTMLButtonElement>('#scenarioTongaBtn')!;
+const scenarioClearBtn = document.querySelector<HTMLButtonElement>('#scenarioClearBtn')!;
+
+scenarioBtn.addEventListener('click', () => {
+  scenarioPanel.hidden = !scenarioPanel.hidden;
+});
+
+scenarioTongaBtn.addEventListener('click', () => {
+  applyScenario('tonga-2022');
+  scenarioPanel.hidden = true;
+  updateScenarioDisplay();
+});
+
+scenarioClearBtn.addEventListener('click', () => {
+  clearScenario();
+  updateScenarioDisplay();
+});
+
+function updateScenarioDisplay(): void {
+  const scenario = getCurrentScenario();
+  if (scenario) {
+    kpiScenario.textContent = scenario.name;
+    // In a real implementation, we would dim the Tonga cable link here
+    // For now, just show the scenario information
+  } else {
+    kpiScenario.textContent = '';
+  }
+}
+
 function updateHistoricCablesVisibility(year: number): void {
   scene.traverse((obj) => {
     if ((obj as any).historicCable) {
@@ -116,3 +153,6 @@ function updateHistoricCount(): void {
   });
   kpiHistoric.textContent = String(count);
 }
+
+// Initialize scenario display
+updateScenarioDisplay();
