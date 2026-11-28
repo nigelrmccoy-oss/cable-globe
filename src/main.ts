@@ -3,6 +3,7 @@ import { bindCache } from './map/MapCache.ts';
 import { bindOptions } from './ui/options.ts';
 import { ODBL_CREDIT } from './map/OverpassClient.ts';
 import { currentYear, setYear } from './ui/timeline.ts';
+import { renderHistoricCables, visibleInYear } from './historic.ts';
 import { createGlobe } from './globe.ts';
 import { renderBuoys, renderDartBuoys } from './buoys.ts';
 import { renderObservatories } from './observatories.ts';
@@ -49,12 +50,27 @@ void bindOptions(opt, cache);
 const yearEl = document.querySelector<HTMLInputElement>('#year')!;
 const yearVal = document.querySelector('#yearVal')!;
 const kpiYear = document.querySelector('#kpiYear')!;
+const kpiHistoric = document.querySelector('#kpiHistoric')!;
+
 yearEl.addEventListener('input', () => {
   setYear(Number(yearEl.value));
-  yearVal.textContent = String(currentYear());
-  kpiYear.textContent = String(currentYear());
 });
+
 setYear(Number(yearEl.value));
+
+// Render historic cables
+await renderHistoricCables(scene, cache, camera);
+updateHistoricCount();
+
+// Set up year change handler
+import { setYearChanged } from './ui/timeline.ts';
+const handleYearChange = (newYear: number) => {
+  yearVal.textContent = String(newYear);
+  kpiYear.textContent = String(newYear);
+  updateHistoricCablesVisibility(newYear);
+  updateHistoricCount();
+};
+setYearChanged(handleYearChange);
 
 // Add buoys layers
 await renderBuoys(scene, cache, camera);
@@ -81,3 +97,22 @@ if (wrecksLayer.enabled) {
 document.querySelector('#foot')!.textContent =
   `${ODBL_CREDIT} · GEBCO (public domain) · EMODnet (CC BY 4.0) · GEM pipelines (CC BY 4.0) · NOAA NDBC (public domain) · Ocean Networks Canada (CC BY 4.0) · OOI (CC BY 4.0) · JAMSTEC (CC BY 4.0) · MBARI (CC BY 4.0) · CTBTO (public domain) · NGA MSI (public domain) · NOAA AWOIS (public domain) · NSIDC (public domain) · NOAA GIBS (public domain) · Wrecks: Wikipedia (CC BY-SA 4.0). No TeleGeography. See SOURCES.md.`;
 void cache;
+
+function updateHistoricCablesVisibility(year: number): void {
+  scene.traverse((obj) => {
+    if ((obj as any).historicCable) {
+      const cable = (obj as any).historicCable;
+      obj.visible = visibleInYear(cable.inServiceFrom, cable.inServiceTo, year);
+    }
+  });
+}
+
+function updateHistoricCount(): void {
+  let count = 0;
+  scene.traverse((obj) => {
+    if ((obj as any).historicCable && obj.visible) {
+      count++;
+    }
+  });
+  kpiHistoric.textContent = String(count);
+}

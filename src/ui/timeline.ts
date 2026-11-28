@@ -5,7 +5,24 @@ export const YEAR_MAX = 2026;
 let year = YEAR_MAX;
 
 export function setYear(y: number): void {
-  year = Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(y)));
+  const newYear = Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(y)));
+  if (year !== newYear) {
+    year = newYear;
+    const callback = _yearChanged;
+    if (callback) {
+      callback(year);
+    }
+  }
+}
+
+let _yearChanged: ((year: number) => void) | null = null;
+
+export function setYearChanged(callback: ((year: number) => void) | null): void {
+  _yearChanged = callback;
+}
+
+export function yearChanged(): ((year: number) => void) | null {
+  return _yearChanged;
 }
 
 export function currentYear(): number {
