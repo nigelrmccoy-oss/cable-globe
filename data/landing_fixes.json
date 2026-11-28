@@ -1,0 +1,164 @@
+{
+  "note": "data/historic-cables.json is currently an empty FeatureCollection, so there are no in-game landing coordinates to compare and no mismatches over 5 km to list. TeleGeography Submarine Cable Map geodata was not fetched or baked: Cable Globe's README, SOURCES.md and research brief forbid scraping or redistributing that database (subscriber-only; geocoded use needs a licence). Reference landings below are from the local English Wikipedia ZIM only. Landing lat/lon are null unless the article itself stated coordinates for that landing (none of these landmark articles did). After CG 07 bakes historic-cables.json, apply these names to each cable's shore landings and flag any endpoint more than 5 km from a later sourced landing coordinate. Do not invent mid-ocean waypoints or city-centre coordinates.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim). TeleGeography data was not used.",
+  "current_dataset": {
+    "path": "data/historic-cables.json",
+    "status": "empty FeatureCollection",
+    "other_cable_layers": "OSM/EMODnet/GEM/NOAA layers are not baked yet (later queue steps)."
+  },
+  "mismatches_over_5km": [],
+  "fixes": [
+    {
+      "id": "dover-calais-1850",
+      "name": "Dover–Calais telegraph (1850)",
+      "action": "Use these landing names as the 1850 failed Channel cable endpoints.",
+      "landing_points": [
+        {
+          "name": "Dover",
+          "country": "United Kingdom",
+          "lat": 51.12513,
+          "lon": 1.31342,
+          "precision": "approximate (town/bay level)",
+          "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        },
+        {
+          "name": "Cap Gris-Nez",
+          "country": "France",
+          "lat": 50.8711,
+          "lon": 1.58341,
+          "precision": "approximate (town/bay level)",
+          "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        }
+      ],
+      "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article Submarine Telegraph Company"
+    },
+    {
+      "id": "dover-calais-1851",
+      "name": "Dover–Calais telegraph (1851)",
+      "action": "The lasting 1851 cable landed at South Foreland (near Dover) and Sangatte (then linked overland to Calais), not Cap Gris-Nez.",
+      "landing_points": [
+        {
+          "name": "South Foreland (Dover)",
+          "country": "United Kingdom",
+          "lat": 51.14036,
+          "lon": 1.37116,
+          "precision": "approximate (town/bay level)",
+          "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        },
+        {
+          "name": "Sangatte",
+          "country": "France",
+          "lat": 50.9458,
+          "lon": 1.75371,
+          "precision": "approximate (town/bay level)",
+          "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        }
+      ],
+      "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article Submarine Telegraph Company"
+    },
+    {
+      "id": "transatlantic-1858",
+      "name": "Transatlantic telegraph cable (1858)",
+      "action": "1858 Irish landing is Valentia Island; Newfoundland landing is Bay of Bulls, Trinity Bay (not Heart's Content).",
+      "landing_points": [
+        {
+          "name": "Valentia Island",
+          "country": "Ireland",
+          "lat": 51.90805,
+          "lon": -10.35577,
+          "precision": "approximate (town/bay level)",
+          "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        },
+        {
+          "name": "Bay of Bulls, Trinity Bay",
+          "country": "Newfoundland",
+          "lat": 47.31055,
+          "lon": -52.78082,
+          "precision": "approximate (town/bay level)",
+          "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        }
+      ],
+      "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article Transatlantic telegraph cable"
+    },
+    {
+      "id": "transatlantic-1866",
+      "name": "Transatlantic telegraph cable (1866)",
+      "action": "1866 Irish landing is Foilhommerum Bay, Valentia Island; Newfoundland landing is Heart's Content Cable Station.",
+      "landing_points": [
+        {
+          "name": "Foilhommerum Bay, Valentia Island",
+          "country": "Ireland",
+          "lat": null,
+          "lon": null,
+          "precision": "unknown"
+        },
+        {
+          "name": "Heart's Content",
+          "country": "Newfoundland",
+          "lat": 47.87071,
+          "lon": -53.36424,
+          "precision": "approximate (town/bay level)",
+          "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        }
+      ],
+      "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article Transatlantic telegraph cable"
+    },
+    {
+      "id": "tat-1",
+      "name": "TAT-1",
+      "action": "Scottish landing is Gallanach Bay, Kerrera, near Oban; Newfoundland landing is Clarenville.",
+      "landing_points": [
+        {
+          "name": "Gallanach Bay, Kerrera, near Oban",
+          "country": "Scotland",
+          "lat": 56.37786,
+          "lon": -5.52891,
+          "precision": "approximate (town/bay level)",
+          "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        },
+        {
+          "name": "Clarenville",
+          "country": "Newfoundland",
+          "lat": 48.16799,
+          "lon": -53.96464,
+          "precision": "approximate (town/bay level)",
+          "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        }
+      ],
+      "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article TAT-1"
+    },
+    {
+      "id": "tat-8",
+      "name": "TAT-8",
+      "action": "TAT-8 has three shore landings: Tuckerton, New Jersey; Widemouth Bay, England; and Penmarch, France.",
+      "landing_points": [
+        {
+          "name": "Tuckerton",
+          "country": "United States",
+          "lat": 39.60351,
+          "lon": -74.33812,
+          "precision": "approximate (town/bay level)",
+          "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        },
+        {
+          "name": "Widemouth Bay",
+          "country": "United Kingdom",
+          "lat": 50.79194,
+          "lon": -4.5537,
+          "precision": "approximate (town/bay level)",
+          "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        },
+        {
+          "name": "Penmarch",
+          "country": "France",
+          "lat": 47.8126,
+          "lon": -4.33777,
+          "precision": "approximate (town/bay level)",
+          "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+        }
+      ],
+      "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article TAT-8"
+    }
+  ],
+  "coord_note": "Landing lat/lon filled from OpenStreetMap Nominatim at town/bay level (approximate, not exact landing stations). Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+}

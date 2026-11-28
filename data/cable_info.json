@@ -1,0 +1,1143 @@
+[
+ {
+  "id": "dover-calais-1850",
+  "name": "Dover–Calais telegraph (1850)",
+  "length_km": null,
+  "rfs_year": 1850,
+  "owners": [
+   "English Channel Submarine Telegraph Company"
+  ],
+  "landing_points": [
+   {
+    "name": "Dover",
+    "country": "United Kingdom",
+    "lat": 51.12513,
+    "lon": 1.31342,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Cap Gris-Nez",
+    "country": "France",
+    "lat": 50.8711,
+    "lon": 1.58341,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "Jacob and John Watkins Brett formed the English Channel Submarine Telegraph Company to lay the first cable across the English Channel. An unarmoured cable with gutta-percha insulation was laid between Dover and Cap Gris-Nez on 28 August 1850. The cable failed almost immediately and was never put back into service.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article Submarine Telegraph Company"
+ },
+ {
+  "id": "dover-calais-1851",
+  "name": "Dover–Calais telegraph (1851)",
+  "length_km": null,
+  "rfs_year": 1851,
+  "owners": [
+   "Submarine Telegraph Company"
+  ],
+  "landing_points": [
+   {
+    "name": "South Foreland (Dover)",
+    "country": "United Kingdom",
+    "lat": 51.14036,
+    "lon": 1.37116,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Sangatte",
+    "country": "France",
+    "lat": 50.9458,
+    "lon": 1.75371,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "The first working English Channel cable was laid between South Foreland and Sangatte by the hulk Blazer on 25 September 1851, with an underground link onward to Calais. Telegraph communication between Britain and France was established on 15 October 1851, and the line opened to the public on 19 November 1851.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article Submarine Telegraph Company"
+ },
+ {
+  "id": "transatlantic-1858",
+  "name": "Transatlantic telegraph cable (1858)",
+  "length_km": null,
+  "rfs_year": 1858,
+  "owners": [
+   "Atlantic Telegraph Company"
+  ],
+  "landing_points": [
+   {
+    "name": "Valentia Island",
+    "country": "Ireland",
+    "lat": 51.90805,
+    "lon": -10.35577,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Bay of Bulls, Trinity Bay",
+    "country": "Newfoundland",
+    "lat": 47.31055,
+    "lon": -52.78082,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "The Atlantic Telegraph Company, led by Cyrus West Field, constructed the first transatlantic telegraph cable, laid from Valentia Island off the west coast of Ireland to Bay of Bulls, Trinity Bay, Newfoundland. The first communications occurred on 16 August 1858, but the line speed was poor and the cable failed after a few weeks.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article Transatlantic telegraph cable"
+ },
+ {
+  "id": "transatlantic-1866",
+  "name": "Transatlantic telegraph cable (1866)",
+  "length_km": null,
+  "rfs_year": 1866,
+  "owners": [
+   "Anglo-American Telegraph Company"
+  ],
+  "landing_points": [
+   {
+    "name": "Foilhommerum Bay, Valentia Island",
+    "country": "Ireland",
+    "lat": null,
+    "lon": null,
+    "precision": "unknown"
+   },
+   {
+    "name": "Heart's Content",
+    "country": "Newfoundland",
+    "lat": 47.87071,
+    "lon": -53.36424,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "A new transatlantic telegraph cable was landed at Heart's Content, Newfoundland, by SS Great Eastern on 27 July 1866, after the shore end was laid from Foilhommerum Bay, Valentia Island. The 1865 cable was later retrieved and also completed, leaving two working telegraph lines across the Atlantic.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article Transatlantic telegraph cable"
+ },
+ {
+  "id": "tat-1",
+  "name": "TAT-1",
+  "length_km": null,
+  "rfs_year": 1956,
+  "owners": [
+   "General Post Office of the UK",
+   "American Telephone and Telegraph Company",
+   "Canadian Overseas Telecommunications Corporation"
+  ],
+  "landing_points": [
+   {
+    "name": "Gallanach Bay, Kerrera, near Oban",
+    "country": "Scotland",
+    "lat": 56.37786,
+    "lon": -5.52891,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Clarenville",
+    "country": "Newfoundland",
+    "lat": 48.16799,
+    "lon": -53.96464,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "TAT-1 (Transatlantic No. 1) was the first submarine transatlantic telephone cable system. It was laid between Kerrera, Oban, Scotland, and Clarenville, Newfoundland. Two cables were laid between 1955 and 1956 with one cable for each direction. It was inaugurated on 25 September 1956 and could carry 35 simultaneous telephone calls, with a 36th channel for telegraph.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article TAT-1"
+ },
+ {
+  "id": "tat-8",
+  "name": "TAT-8",
+  "length_km": null,
+  "rfs_year": 1988,
+  "owners": [
+   "AT&T Corporation",
+   "France Télécom",
+   "British Telecom"
+  ],
+  "landing_points": [
+   {
+    "name": "Tuckerton",
+    "country": "United States",
+    "lat": 39.60351,
+    "lon": -74.33812,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Widemouth Bay",
+    "country": "United Kingdom",
+    "lat": 50.79194,
+    "lon": -4.5537,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Penmarch",
+    "country": "France",
+    "lat": 47.8126,
+    "lon": -4.33777,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "TAT-8 was the eighth transatlantic communications cable and the first transatlantic fibre-optic cable, carrying 280 Mbit/s (40,000 telephone circuits) between the United States, the United Kingdom and France. It was constructed in 1988 by a consortium led by AT&T, France Télécom and British Telecom, and was retired from service in 2002.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article TAT-8"
+ },
+ {
+  "id": "sea-me-we-4",
+  "name": "SEA-ME-WE 4",
+  "length_km": 18800,
+  "rfs_year": 2005,
+  "owners": [
+   "Consortium"
+  ],
+  "landing_points": [
+   {
+    "name": "Marseille",
+    "country": "France",
+    "lat": 43.2964,
+    "lon": 5.37779,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Annaba",
+    "country": "Algeria",
+    "lat": 36.89822,
+    "lon": 7.75493,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Bizerte",
+    "country": "Tunisia",
+    "lat": 37.27209,
+    "lon": 9.87086,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Palermo",
+    "country": "Italy",
+    "lat": 38.11123,
+    "lon": 13.35244,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Alexandria",
+    "country": "Egypt",
+    "lat": 31.19918,
+    "lon": 29.89517,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Suez",
+    "country": "Egypt",
+    "lat": 29.9745,
+    "lon": 32.53709,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Jeddah",
+    "country": "Saudi Arabia",
+    "lat": 21.55044,
+    "lon": 39.17424,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Fujairah",
+    "country": "United Arab Emirates",
+    "lat": 25.41474,
+    "lon": 56.23137,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Karachi",
+    "country": "Pakistan",
+    "lat": 24.85468,
+    "lon": 67.02071,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Mumbai",
+    "country": "India",
+    "lat": 19.055,
+    "lon": 72.8692,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Colombo",
+    "country": "Sri Lanka",
+    "lat": 6.93886,
+    "lon": 79.8542,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Chennai",
+    "country": "India",
+    "lat": 13.08009,
+    "lon": 80.2808,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Cox's Bazar",
+    "country": "Bangladesh",
+    "lat": 21.442,
+    "lon": 91.98125,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Satun",
+    "country": "Thailand",
+    "lat": 7.03667,
+    "lon": 99.96154,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Malacca",
+    "country": "Malaysia",
+    "lat": 2.32937,
+    "lon": 102.2881,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Tuas",
+    "country": "Singapore",
+    "lat": 1.28258,
+    "lon": 103.6326,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "South East Asia–Middle East–Western Europe 4 (SEA-ME-WE 4) is an optical fibre submarine communications cable system that carries telecommunications between Singapore, Malaysia, Thailand, Bangladesh, India, Sri Lanka, Pakistan, the United Arab Emirates, Saudi Arabia, Egypt, Italy, Tunisia, Algeria and France. About 18,800 kilometres long, construction finished in 2005.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article SEA-ME-WE 4"
+ },
+ {
+  "id": "flag",
+  "name": "Fibre-optic Link Around the Globe (FLAG)",
+  "length_km": 28000,
+  "rfs_year": 1997,
+  "owners": [
+   "Global Cloud Xchange"
+  ],
+  "landing_points": [
+   {
+    "name": "Porthcurno / Skewjack, Cornwall",
+    "country": "United Kingdom",
+    "lat": 50.04765,
+    "lon": -5.65698,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Estepona",
+    "country": "Spain",
+    "lat": 36.42681,
+    "lon": -5.14685,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Palermo",
+    "country": "Italy",
+    "lat": 38.11123,
+    "lon": 13.35244,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Alexandria",
+    "country": "Egypt",
+    "lat": 31.19918,
+    "lon": 29.89517,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Suez",
+    "country": "Egypt",
+    "lat": 29.9745,
+    "lon": 32.53709,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Aqaba",
+    "country": "Jordan",
+    "lat": 29.52665,
+    "lon": 35.00754,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Jeddah",
+    "country": "Saudi Arabia",
+    "lat": 21.55044,
+    "lon": 39.17424,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Fujairah",
+    "country": "United Arab Emirates",
+    "lat": 25.41474,
+    "lon": 56.23137,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Mumbai",
+    "country": "India",
+    "lat": 19.055,
+    "lon": 72.8692,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Penang",
+    "country": "Malaysia",
+    "lat": 5.4065,
+    "lon": 100.25591,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "Fibre-optic Link Around the Globe (FLAG) is a 28,000-kilometre fibre-optic, mostly submarine, communications cable that connects the United Kingdom, Japan, India, and many places in between. It is operated by Global Cloud Xchange. The FLAG Europe–Asia segment opened for commercial use on 22 November 1997.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article Fibre-optic Link Around the Globe"
+ },
+ {
+  "id": "aae-1",
+  "name": "Asia-Africa-Europe 1 (AAE-1)",
+  "length_km": 25000,
+  "rfs_year": 2017,
+  "owners": [
+   "Consortium"
+  ],
+  "landing_points": [
+   {
+    "name": "Marseille",
+    "country": "France",
+    "lat": 43.2964,
+    "lon": 5.37779,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Bari",
+    "country": "Italy",
+    "lat": 41.12578,
+    "lon": 16.86203,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Chania",
+    "country": "Greece",
+    "lat": 35.51208,
+    "lon": 24.01915,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Abu Talat",
+    "country": "Egypt",
+    "lat": 24.47973,
+    "lon": 54.37026,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Zafarana",
+    "country": "Egypt",
+    "lat": 29.19689,
+    "lon": 32.62069,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Jeddah",
+    "country": "Saudi Arabia",
+    "lat": 21.55044,
+    "lon": 39.17424,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Djibouti City",
+    "country": "Djibouti",
+    "lat": 11.55665,
+    "lon": 43.1134,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Aden",
+    "country": "Yemen",
+    "lat": 12.78959,
+    "lon": 45.0285,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Al Bustan",
+    "country": "Oman",
+    "lat": 23.56717,
+    "lon": 58.61547,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Fujairah",
+    "country": "United Arab Emirates",
+    "lat": 25.41474,
+    "lon": 56.23137,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Doha",
+    "country": "Qatar",
+    "lat": 25.31088,
+    "lon": 51.50818,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Karachi",
+    "country": "Pakistan",
+    "lat": 24.85468,
+    "lon": 67.02071,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Mumbai",
+    "country": "India",
+    "lat": 19.055,
+    "lon": 72.8692,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Ngwe Saung",
+    "country": "Myanmar",
+    "lat": 16.85631,
+    "lon": 94.39807,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Satun",
+    "country": "Thailand",
+    "lat": 7.03667,
+    "lon": 99.96154,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Songkhla",
+    "country": "Thailand",
+    "lat": 6.87902,
+    "lon": 100.54985,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Butterworth",
+    "country": "Malaysia",
+    "lat": 5.4082,
+    "lon": 100.36972,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Sihanoukville",
+    "country": "Cambodia",
+    "lat": 10.62205,
+    "lon": 103.52234,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Vung Tau",
+    "country": "Vietnam",
+    "lat": 10.40219,
+    "lon": 107.13852,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Cape D'Aguilar",
+    "country": "Hong Kong",
+    "lat": 22.20716,
+    "lon": 114.26053,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "Asia-Africa-Europe 1 (AAE-1) is a 25,000 km submarine communications cable from South East Asia to Europe across Egypt, connecting Hong Kong, Vietnam, Cambodia, Malaysia, Singapore, Thailand, Myanmar, India, Pakistan, Oman, the UAE, Qatar, Yemen, Djibouti, Saudi Arabia, Egypt, Greece, Italy and France. First traffic was on 23 June 2017. It does not land directly in Singapore.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article AAE-1"
+ },
+ {
+  "id": "seacom-africa",
+  "name": "SEACOM (African cable system)",
+  "length_km": 17000,
+  "rfs_year": 2009,
+  "owners": [
+   "Industrial Promotion Services (50%)",
+   "Remgro (10%)",
+   "Sanlam (10%)",
+   "Convergence Partners (20%)",
+   "Brian Herlihy (10%)"
+  ],
+  "landing_points": [
+   {
+    "name": "Marseille",
+    "country": "France",
+    "lat": 43.2964,
+    "lon": 5.37779,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Djibouti",
+    "country": "Djibouti",
+    "lat": 11.59369,
+    "lon": 43.14727,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Mombasa",
+    "country": "Kenya",
+    "lat": -4.05052,
+    "lon": 39.66717,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Dar es Salaam",
+    "country": "Tanzania",
+    "lat": -6.81608,
+    "lon": 39.28036,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Maputo",
+    "country": "Mozambique",
+    "lat": -25.96621,
+    "lon": 32.56745,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Mtunzini",
+    "country": "South Africa",
+    "lat": -28.95573,
+    "lon": 31.75656,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Mumbai",
+    "country": "India",
+    "lat": 19.055,
+    "lon": 72.8692,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "SEACOM launched Africa's first broadband submarine cable system along the continent's southern coasts in 2009. The 17,000-kilometre fibre-optic system, privately owned and operated, entered service on 23 July 2009, with landing points including Mtunzini, Maputo, Dar es Salaam, Mombasa, Djibouti, Mumbai and Marseille.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article SEACOM (African cable system)"
+ },
+ {
+  "id": "europe-india-gateway",
+  "name": "Europe India Gateway",
+  "length_km": 15000,
+  "rfs_year": 2011,
+  "owners": [
+   "Consortium of 18 companies"
+  ],
+  "landing_points": [
+   {
+    "name": "Bude",
+    "country": "United Kingdom",
+    "lat": 50.82853,
+    "lon": -4.54694,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Sesimbra",
+    "country": "Portugal",
+    "lat": 38.44369,
+    "lon": -9.09963,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Gibraltar",
+    "country": "Gibraltar",
+    "lat": 36.14081,
+    "lon": -5.35413,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Marseille",
+    "country": "France",
+    "lat": 43.2964,
+    "lon": 5.37779,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Monaco",
+    "country": "Monaco",
+    "lat": 43.73097,
+    "lon": 7.42482,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Tripoli",
+    "country": "Libya",
+    "lat": 32.89667,
+    "lon": 13.17779,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Alexandria",
+    "country": "Egypt",
+    "lat": 31.19918,
+    "lon": 29.89517,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Suez",
+    "country": "Egypt",
+    "lat": 29.9745,
+    "lon": 32.53709,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Jeddah",
+    "country": "Saudi Arabia",
+    "lat": 21.55044,
+    "lon": 39.17424,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Djibouti",
+    "country": "Djibouti",
+    "lat": 11.59369,
+    "lon": 43.14727,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Muscat",
+    "country": "Oman",
+    "lat": 23.61236,
+    "lon": 58.59381,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Fujairah",
+    "country": "United Arab Emirates",
+    "lat": 25.41474,
+    "lon": 56.23137,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Mumbai",
+    "country": "India",
+    "lat": 19.055,
+    "lon": 72.8692,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "Europe India Gateway (EIG) is a 15,000 km submarine cable owned by a consortium of 18 companies. It entered service in February 2011, with a design capacity of 3.84 Tbit/s, and has landing points from Bude in the UK via the Mediterranean and Red Sea to Mumbai, including an overland segment in Egypt between Alexandria and Suez.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article Europe India Gateway"
+ },
+ {
+  "id": "c-lion1",
+  "name": "C-Lion1",
+  "length_km": 1173,
+  "rfs_year": 2016,
+  "owners": [
+   "Cinia Oy"
+  ],
+  "landing_points": [
+   {
+    "name": "Santahamina, Helsinki",
+    "country": "Finland",
+    "lat": 60.15248,
+    "lon": 25.04937,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Hanko",
+    "country": "Finland",
+    "lat": 59.82478,
+    "lon": 22.96789,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Rostock",
+    "country": "Germany",
+    "lat": 54.08867,
+    "lon": 12.14002,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "C-Lion1 is a 1,173-kilometre submarine communications cable between Finland and Germany, owned and operated by Cinia Oy. It is the first direct communications cable between Finland and Central Europe. Installation was completed in January 2016 and commercial operation began in May 2016. The cable was damaged in November 2024.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article C-Lion1"
+ },
+ {
+  "id": "tonga-cable-system",
+  "name": "Tonga Cable System",
+  "length_km": 827,
+  "rfs_year": 2013,
+  "owners": [
+   "Tonga Cable Limited"
+  ],
+  "landing_points": [
+   {
+    "name": "Sopu, Nukuʻalofa",
+    "country": "Tonga",
+    "lat": -21.1267,
+    "lon": -175.21859,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Suva",
+    "country": "Fiji",
+    "lat": -18.14159,
+    "lon": 178.44217,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "Tonga Cable System is an 827-kilometre submarine fibre-optic cable connecting Tonga with Fiji, where it connects to other international networks. It is owned by Tonga Cable Limited and was activated in 2013, with landing points at Sopu, a suburb of Nukuʻalofa, and Suva. An extension to Haʻapai and Vavaʻu was commissioned in April 2018.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article Tonga Cable System"
+ },
+ {
+  "id": "2africa",
+  "name": "2Africa",
+  "length_km": 45000,
+  "rfs_year": 2025,
+  "owners": [
+   "Consortium"
+  ],
+  "landing_points": [
+   {
+    "name": "Barcelona",
+    "country": "Spain",
+    "lat": 41.38258,
+    "lon": 2.17707,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Marseille",
+    "country": "France",
+    "lat": 43.2964,
+    "lon": 5.37779,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Genoa",
+    "country": "Italy",
+    "lat": 44.40726,
+    "lon": 8.93386,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Tympaki",
+    "country": "Greece",
+    "lat": 35.35722,
+    "lon": 24.46452,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Port Said",
+    "country": "Egypt",
+    "lat": 31.26324,
+    "lon": 32.3055,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Ras Ghareb",
+    "country": "Egypt",
+    "lat": 28.35944,
+    "lon": 33.07778,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Duba",
+    "country": "Saudi Arabia",
+    "lat": 27.35208,
+    "lon": 35.69207,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Yanbu",
+    "country": "Saudi Arabia",
+    "lat": 24.08902,
+    "lon": 38.06871,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Jeddah",
+    "country": "Saudi Arabia",
+    "lat": 21.55044,
+    "lon": 39.17424,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Djibouti City",
+    "country": "Djibouti",
+    "lat": 11.55665,
+    "lon": 43.1134,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Berbera",
+    "country": "Somaliland",
+    "lat": 10.43862,
+    "lon": 45.0134,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Mogadishu",
+    "country": "Somalia",
+    "lat": 2.03493,
+    "lon": 45.34192,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Victoria",
+    "country": "Seychelles",
+    "lat": -4.62321,
+    "lon": 55.45236,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Mtwapa",
+    "country": "Kenya",
+    "lat": -3.9474,
+    "lon": 39.74236,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Mombasa",
+    "country": "Kenya",
+    "lat": -4.05052,
+    "lon": 39.66717,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Dar es Salaam",
+    "country": "Tanzania",
+    "lat": -6.81608,
+    "lon": 39.28036,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Nacala",
+    "country": "Mozambique",
+    "lat": -14.55831,
+    "lon": 40.68638,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Mahajanga",
+    "country": "Madagascar",
+    "lat": -15.71815,
+    "lon": 46.31726,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Maputo",
+    "country": "Mozambique",
+    "lat": -25.96621,
+    "lon": 32.56745,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Amanzimtoti",
+    "country": "South Africa",
+    "lat": -30.04972,
+    "lon": 30.88861,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Gqeberha",
+    "country": "South Africa",
+    "lat": -33.96186,
+    "lon": 25.61867,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Yzerfontein",
+    "country": "South Africa",
+    "lat": -33.3461,
+    "lon": 18.16021,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Duynefontein",
+    "country": "South Africa",
+    "lat": -33.69,
+    "lon": 18.44917,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Luanda",
+    "country": "Angola",
+    "lat": -8.82727,
+    "lon": 13.24395,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Moanda",
+    "country": "Democratic Republic of the Congo",
+    "lat": -5.92822,
+    "lon": 12.37803,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Pointe-Noire",
+    "country": "DR Congo",
+    "lat": -4.79754,
+    "lon": 11.85033,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Libreville",
+    "country": "Gabon",
+    "lat": 0.40865,
+    "lon": 9.44188,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Akwa Ibom State",
+    "country": "Nigeria",
+    "lat": 4.99064,
+    "lon": 7.79662,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Lagos",
+    "country": "Nigeria",
+    "lat": 6.45506,
+    "lon": 3.39418,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Accra",
+    "country": "Ghana",
+    "lat": 5.55711,
+    "lon": -0.20124,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Abidjan",
+    "country": "Ivory Coast",
+    "lat": 5.32036,
+    "lon": -4.01611,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Dakar",
+    "country": "Senegal",
+    "lat": 14.69342,
+    "lon": -17.44794,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Telde, Canary Islands",
+    "country": "Spain",
+    "lat": 27.99845,
+    "lon": -15.41668,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Carcavelos",
+    "country": "Portugal",
+    "lat": 38.69211,
+    "lon": -9.33547,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   },
+   {
+    "name": "Bude",
+    "country": "United Kingdom",
+    "lat": 50.82853,
+    "lon": -4.54694,
+    "precision": "approximate (town/bay level)",
+    "coord_source": "Coordinates © OpenStreetMap contributors (ODbL), via Nominatim"
+   }
+  ],
+  "summary": "2Africa is an international submarine telecommunications cable interconnecting Africa and further connecting Asia and Europe. At 45,000 kilometres it is described as the largest subsea cable in the world, connecting 46 cable landing stations across 33 countries, with a design capacity of 180 Tbit/s. Meta announced in November 2025 that the core system was completed.",
+  "source": "Wikipedia (local kiwix ZIM wikipedia_en_all_maxi_2026-08.zim), article 2Africa"
+ }
+]
