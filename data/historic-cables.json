@@ -4,7 +4,7 @@
     {
       "type": "Feature",
       "properties": {
-        "name": "Dover–Calais (failed)",
+        "name": "Dover–Calais telegraph (1850)",
         "inServiceFrom": 1850,
         "inServiceTo": 1850,
         "capacityNote": "First attempt, failed within a day",
@@ -23,7 +23,7 @@
     {
       "type": "Feature",
       "properties": {
-        "name": "Dover–Calais (lasting)",
+        "name": "Dover–Calais telegraph (1851)",
         "inServiceFrom": 1851,
         "inServiceTo": null,
         "capacityNote": "First lasting Channel cable",
@@ -42,7 +42,7 @@
     {
       "type": "Feature",
       "properties": {
-        "name": "1858 Transatlantic",
+        "name": "Transatlantic telegraph cable (1858)",
         "inServiceFrom": 1858,
         "inServiceTo": 1858,
         "capacityNote": "Weeks only",
@@ -61,7 +61,7 @@
     {
       "type": "Feature",
       "properties": {
-        "name": "1866 Transatlantic",
+        "name": "Transatlantic telegraph cable (1866)",
         "inServiceFrom": 1866,
         "inServiceTo": null,
         "capacityNote": "First lasting Atlantic cable",
