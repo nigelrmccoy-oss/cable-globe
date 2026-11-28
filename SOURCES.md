@@ -2,7 +2,7 @@
 
 Public, openly licensed layers only. **Do not use TeleGeography Submarine Cable Map data** (subscriber database; geocoded use requires an annual licence; do not bake or redistribute it).
 
-## Open cable and pipeline layers
+## Open cable and pipeline layers (used in: offshore platforms, subsea pipelines, underwater power cables, offshore wind farms)
 
 - OpenStreetMap `submarine=yes` ways (telecom, power and pipelines are mixed — keep tags). ODbL. © OpenStreetMap contributors. Query via public Overpass mirrors, not the Ontario extract.
 - OpenStreetMap offshore platforms (`man_made=offshore_platform`), subsea pipelines (`man_made=pipeline` + `location=underwater`), underwater power cables (`power=cable` + `location=underwater`), and offshore wind farms (`generator:source=wind`). ODbL. © OpenStreetMap contributors.
@@ -13,34 +13,34 @@ Public, openly licensed layers only. **Do not use TeleGeography Submarine Cable 
 - GEM oil & gas pipelines (GOIT/GGIT), CC BY 4.0: https://github.com/GlobalEnergyMonitor/GOIT-GGIT-pipeline-routes
 - NOAA Marine Cadastre submarine cables (US waters): https://www.fisheries.noaa.gov/inport/item/66190
 
-## Bathymetry
+## Bathymetry (used in: globe terrain)
 
 - GEBCO 2024 (public domain-like, attribution required) web map / tiles: https://www.gebco.net/data-products/gebco-web-services/web-map-service
   Cache under the 16 GB LRU. No Cesium ion / Bing / Google persistence.
 - EMODnet Bathymetry WMS: https://ows.emodnet-bathymetry.eu/wms (CC BY 4.0)
 
-## Marine Charts
+## Marine Charts (used in: hazards)
 
 - NOAA Chart Display WMS: https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer
 - OpenSeaMap seamarks: https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png (ODbL, © OpenStreetMap contributors)
 
-## Buoys
+## Buoys (used in: buoys layer)
 
 - NOAA NDBC active stations XML: https://www.ndbc.noaa.gov/activestations.xml (public domain)
 - NOAA DART tsunami buoys: https://www.ndbc.noaa.gov/dart.dhtml (public domain)
 
-## Ocean Observatories
+## Ocean Observatories (used in: observatories layer)
 
 - Ocean Networks Canada (NEPTUNE, VENUS): https://www.oceannetworks.ca (CC BY 4.0)
 - OOI Regional Cabled Array: https://ooi.oceanobservatories.org (CC BY 4.0)
 - DONET (Japan): https://www.jamstec.go.jp/e/donet/ (CC BY 4.0)
 - MARS (Monterey Bay): https://www.mbari.org/mars/ (CC BY 4.0)
 
-## Hydroacoustic Stations
+## Hydroacoustic Stations (used in: observatories layer)
 
 - CTBTO IMS hydroacoustic stations: https://www.ctbto.org (public domain)
 
-## Historic landmark cables (routes are ESTIMATE)
+## Historic landmark cables (used in: historic cables layer) (routes are ESTIMATE)
 
 Routes should run from documented landing points and follow the shelf, not a pure great circle.
 
@@ -52,7 +52,7 @@ Routes should run from documented landing points and follow the shelf, not a pur
 - Library of Congress 1858 chart, public domain: https://www.loc.gov/item/99466769
 - Mediterranean telegraph 1850–1950 dataset: https://doi.org/10.12795/11441/166658
 
-## Cut / repair context (for scenarios; do not invent attribution of blame)
+## Cut / repair context (used in: scenarios) (for scenarios; do not invent attribution of blame)
 
 - Repair fleet size cited via SubTel / Verge 2024 (~77 cable ships, ~22 repair) — treat as **ESTIMATE** and cite.
 - 2008 Mediterranean cuts (SEA-ME-WE-4, FLAG, ~10 days).
@@ -60,7 +60,7 @@ Routes should run from documented landing points and follow the shelf, not a pur
 - Red Sea, 24 Feb 2024 (AAE-1, Seacom/TGN, EIG; *Rubymar* anchor reports).
 - Baltic, 17–18 Nov 2024 (C-Lion1, BCS East; **no conclusive public proof** the cuts were deliberate).
 
-## Marine Hazards
+## Marine Hazards (used in: hazards layer)
 
 - NGA Maritime Safety Information broadcast warnings: https://msi.nga.mil/api/publications/broadcast-warn (public domain)
 - NOAA AWOIS / ENC wrecks and obstructions: https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer (public domain)
@@ -73,7 +73,7 @@ Routes should run from documented landing points and follow the shelf, not a pur
 
 TeleGeography maps, databases, KMLs or tile APIs. Any other subscriber cable atlas.
 
-## Wreck positions
+## Wreck positions (used in: wrecks layer)
 
 Wreck coordinates from English Wikipedia articles (CC BY-SA 4.0):
 - Ship wrecks: various articles

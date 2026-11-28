@@ -100,7 +100,7 @@ if (wrecksLayer.enabled) {
 }
 
 document.querySelector('#foot')!.textContent =
-  `${ODBL_CREDIT} · GEBCO (public domain) · EMODnet (CC BY 4.0) · GEM pipelines (CC BY 4.0) · NOAA NDBC (public domain) · Ocean Networks Canada (CC BY 4.0) · OOI (CC BY 4.0) · JAMSTEC (CC BY 4.0) · MBARI (CC BY 4.0) · CTBTO (public domain) · NGA MSI (public domain) · NOAA AWOIS (public domain) · NSIDC (public domain) · NOAA GIBS (public domain) · Wrecks: Wikipedia (CC BY-SA 4.0). No TeleGeography. See SOURCES.md.`;
+  `${ODBL_CREDIT} · GEBCO (public domain) · EMODnet (CC BY 4.0) · GEM pipelines (CC BY 4.0) · NOAA (public domain) · Ocean Networks Canada (CC BY 4.0) · OOI (CC BY 4.0) · JAMSTEC (CC BY 4.0) · MBARI (CC BY 4.0) · CTBTO (public domain) · NGA MSI (public domain) · NOAA AWOIS (public domain) · NSIDC (public domain) · NOAA GIBS (public domain) · Wrecks: Wikipedia (CC BY-SA 4.0). No TeleGeography. See SOURCES.md.`;
 void cache;
 
 // Scenario controls
