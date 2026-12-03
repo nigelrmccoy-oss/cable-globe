@@ -1,4 +1,4 @@
-import { visibleInYear as timelineVisibleInYear, currentYear, YEAR_MAX } from './ui/timeline';
+import { visibleInYear as timelineVisibleInYear, currentYear, YEAR_MAX } from './ui/timeline.ts';
 import * as THREE from 'three';
 
 interface HistoricCable {
