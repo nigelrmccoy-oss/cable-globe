@@ -11,6 +11,7 @@ import { renderOffshorePlatforms, renderSubseaPipelines, renderUnderwaterPowerCa
 import { setupHazards } from './hazards.ts';
 import { getWrecksLayer } from './wrecks.ts';
 import { applyScenario, clearScenario, getCurrentScenario, isScenarioActive } from './scenarios.ts';
+import { setupLayers, getLayers } from './layers.ts';
 
 const cache = bindCache('cable-globe-map');
 
@@ -46,7 +47,17 @@ tick();
 
 const opt = document.querySelector<HTMLElement>('#options')!;
 document.querySelector('#optBtn')!.addEventListener('click', () => { opt.hidden = !opt.hidden; });
-void bindOptions(opt, cache);
+void bindOptions(opt, {
+  ...cache,
+  toggleLayer: (layerName: string, enabled: boolean) => {
+    // Find and toggle the visibility of lines for this layer
+    scene.traverse((obj) => {
+      if (obj instanceof THREE.Line && obj.userData.layerName === layerName) {
+        obj.visible = enabled;
+      }
+    });
+  }
+});
 
 const yearEl = document.querySelector<HTMLInputElement>('#year')!;
 const yearVal = document.querySelector('#yearVal')!;
@@ -65,6 +76,60 @@ setYear(Number(yearEl.value));
 // Render historic cables
 await renderHistoricCables(globe, cache, camera);
 updateHistoricCount();
+
+// Setup modern cable layers
+await setupLayers(scene, cache);
+
+// Enable and render specific cable layers
+const layers = getLayers();
+const cableLayers = ['OSM Submarine Cables', 'EMODnet Human Activities', 'NOAA Marine Cadastre (US waters)'];
+for (const layerName of cableLayers) {
+  const layer = layers.find(l => l.name === layerName);
+  if (layer && !layer.enabled) {
+    layer.enabled = true;
+    await layer.render(scene);
+  }
+}
+
+// Move cable lines to globe surface
+const beforeChildren = [...scene.children];
+for (const layerName of cableLayers) {
+  const layer = layers.find(l => l.name === layerName);
+  if (layer) {
+    const afterChildren = [...scene.children];
+    const newObjects = afterChildren.filter(obj => !beforeChildren.includes(obj));
+
+    for (const obj of newObjects) {
+      if (obj instanceof THREE.Line) {
+        obj.userData.layerName = layerName;
+        globe.add(obj);
+
+        // Move vertices to globe surface
+        if (obj.geometry instanceof THREE.BufferGeometry) {
+          const positions = obj.geometry.attributes.position;
+          const array = positions.array as Float32Array;
+
+          for (let i = 0; i < array.length; i += 3) {
+            const x = array[i];
+            const y = array[i + 1];
+            const z = array[i + 2];
+            const length = Math.sqrt(x * x + y * y + z * z);
+
+            if (length > 0) {
+              // Normalize and scale to radius 1.012
+              const scale = 1.012 / length;
+              array[i] = x * scale;
+              array[i + 1] = y * scale;
+              array[i + 2] = z * scale;
+            }
+          }
+
+          positions.needsUpdate = true;
+        }
+      }
+    }
+  }
+}
 
 // Set up year change handler
 import { setYearChanged } from './ui/timeline.ts';
