@@ -63,7 +63,7 @@ yearEl.addEventListener('input', () => {
 setYear(Number(yearEl.value));
 
 // Render historic cables
-await renderHistoricCables(scene, cache, camera);
+await renderHistoricCables(globe, cache, camera);
 updateHistoricCount();
 
 // Set up year change handler

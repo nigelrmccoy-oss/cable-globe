@@ -51,7 +51,7 @@ export function visibleInYear(
 }
 
 export async function renderHistoricCables(
-  scene: THREE.Scene,
+  globe: THREE.Object3D,
   cache: Awaited<ReturnType<typeof import('./map/MapCache.ts').bindCache>>,
   camera: THREE.Camera
 ): Promise<void> {
@@ -68,27 +68,42 @@ export async function renderHistoricCables(
     }
 
     const coordinates = feature.geometry.coordinates;
-    const lineGeometry = new THREE.BufferGeometry();
-    const positions = new Float32Array(coordinates.length * 3);
+    // Build surface arc between consecutive points
+    const radius = 1.012;
+    const PI = Math.PI;
+    const points: THREE.Vector3[] = [];
 
     for (let i = 0; i < coordinates.length; i++) {
       const [lon, lat] = coordinates[i];
-      const phi = (90 - lat) * (Math.PI / 180);
-      const theta = (lon + 180) * (Math.PI / 180);
-      const radius = 1.01; // Slightly above globe surface
-
-      positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = radius * Math.cos(phi);
-      positions[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
+      const phi = (90 - lat) * (PI / 180);
+      const theta = (lon + 180) * (PI / 180);
+      const v = new THREE.Vector3().setFromSphericalCoords(radius, phi, theta);
+      points.push(v);
     }
 
-    lineGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    // Add intermediate points along the surface
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[i].clone().normalize();
+      const b = points[i + 1].clone().normalize();
+      const angle = a.angleTo(b);
+      const steps = Math.max(1, Math.ceil(angle * 180 / Math.PI / 2));
+
+      for (let j = 1; j < steps; j++) {
+        const t = j / steps;
+        const p = a.clone().lerp(b, t).normalize().multiplyScalar(radius);
+        points.splice(i + j, 0, p);
+      }
+    }
+
+    const lineGeometry = new THREE.BufferGeometry();
+    lineGeometry.setFromPoints(points);
     const lineMaterial = new THREE.LineBasicMaterial({
-      color: props.status === 'failed-early' ? 0xff0000 : 0x00ff00,
+      color: props.status === 'failed-early' ? 0xff5555 : 0x33ff99,
       linewidth: 2
     });
     const line = new THREE.Line(lineGeometry, lineMaterial);
-    scene.add(line);
+    line.renderOrder = 1;
+    globe.add(line);
 
     // Store reference for later visibility updates
     (line as any).historicCable = props;
