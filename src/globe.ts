@@ -11,6 +11,7 @@ interface GlobeOptions {
 }
 
 export async function createGlobe(scene: THREE.Scene, cache: Awaited<ReturnType<typeof import('./map/MapCache.ts').bindCache>>, options: GlobeOptions = {}): Promise<THREE.Mesh> {
+  let textureApplied = false;
   const radius = options.radius ?? 1;
   const segments = options.segments ?? 64;
 
@@ -31,6 +32,7 @@ export async function createGlobe(scene: THREE.Scene, cache: Awaited<ReturnType<
       material.map = texture;
       material.color.set(0xffffff);
       material.needsUpdate = true;
+      textureApplied = true;
     }
   } catch (err) {
     console.warn('GEBCO not loaded:', err);
@@ -41,6 +43,7 @@ export async function createGlobe(scene: THREE.Scene, cache: Awaited<ReturnType<
     setupDepthReadout(scene, cache, options.camera, options.renderer, globe);
   }
 
+  globe.userData.textureApplied = textureApplied;
   return globe;
 }
 

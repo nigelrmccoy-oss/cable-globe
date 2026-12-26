@@ -1,3 +1,23 @@
+import { mountHelp } from './helpPanel.ts';
+mountHelp({
+  title: 'Cable Globe help',
+  how: [
+    'Drag the year slider to see historic cables. Open Scenarios for the Tonga 2022 eruption.',
+    'Tonga 2022 dims the schematic Tonga–Fiji link to show the cut. The path between landing towns is ESTIMATE.',
+    'If GEBCO imagery is offline, Natural Earth country outlines stay drawn as a coastline fallback.',
+  ],
+  controls: [
+    'Year slider: change the displayed year.',
+    'Scenarios: Tonga 2022 or clear.',
+    'H or ? Help (H): open this help.',
+  ],
+  glossary: [
+    ['ESTIMATE', 'A labelled approximation, not a surveyed cable route.'],
+    ['Severed link', 'The Tonga international cable shown dimmed while the 2022 scenario is active.'],
+    ['Coastline fallback', 'Public-domain Natural Earth outlines used when imagery is unavailable.'],
+  ],
+});
+
 import * as THREE from 'three';
 import { bindCache } from './map/MapCache.ts';
 import { bindOptions } from './ui/options.ts';
@@ -12,6 +32,7 @@ import { setupHazards } from './hazards.ts';
 import { getWrecksLayer } from './wrecks.ts';
 import { applyScenario, clearScenario, getCurrentScenario, isScenarioActive } from './scenarios.ts';
 import { setupLayers, getLayers } from './layers.ts';
+import { addCoastlineFallback, addTongaLink, setTongaSevered } from './coastFallback.ts';
 
 const cache = bindCache('cable-globe-map');
 
@@ -23,6 +44,17 @@ const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 20);
 camera.position.set(0, 0, 3.2);
 
 const globe = await createGlobe(scene, cache, { radius: 1, segments: 64, camera, renderer });
+await addCoastlineFallback(scene, false, globe.userData.textureApplied === true);
+const tongaLink = addTongaLink(scene);
+function lookAtTonga(): void {
+  const lat = -19.6, lon = -178.4, r = 3.2;
+  const phi = (90 - lat) * Math.PI / 180;
+  const theta = (lon + 180) * Math.PI / 180;
+  const dir = new THREE.Vector3().setFromSphericalCoords(1, phi, theta);
+  camera.position.copy(dir.multiplyScalar(r));
+  camera.lookAt(0, 0, 0);
+}
+
 
 scene.add(new THREE.AmbientLight(0x6688aa, 0.5));
 const sun = new THREE.DirectionalLight(0xffffff, 0.9);
@@ -180,6 +212,7 @@ scenarioBtn.addEventListener('click', () => {
 
 scenarioTongaBtn.addEventListener('click', () => {
   applyScenario('tonga-2022');
+  lookAtTonga();
   scenarioPanel.hidden = true;
   updateScenarioDisplay();
 });
@@ -193,10 +226,10 @@ function updateScenarioDisplay(): void {
   const scenario = getCurrentScenario();
   if (scenario) {
     kpiScenario.textContent = scenario.name;
-    // In a real implementation, we would dim the Tonga cable link here
-    // For now, just show the scenario information
+    setTongaSevered(tongaLink, true);
   } else {
     kpiScenario.textContent = '';
+    setTongaSevered(tongaLink, false);
   }
 }
 
