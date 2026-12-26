@@ -24,7 +24,7 @@ interface BuoyData {
 
 // Load and parse NDBC active stations XML
 async function loadBuoyData(cache: Awaited<ReturnType<typeof import('./map/MapCache.ts').bindCache>>): Promise<BuoyData | null> {
-  const url = 'https://www.ndbc.noaa.gov/activestations.xml';
+  const url = '/ndbc/activestations.xml';
   const key = cacheKey('other', 'ndbc-buoys');
 
   try {

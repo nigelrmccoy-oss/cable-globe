@@ -33,7 +33,7 @@ export async function loadHistoric(): Promise<HistoricCables | null> {
   if (historicCables) return historicCables;
 
   try {
-    const response = await fetch('/data/historic-cables.json');
+    const response = await fetch('./data/historic-cables.json');
     if (!response.ok) return null;
     historicCables = await response.json();
     return historicCables;

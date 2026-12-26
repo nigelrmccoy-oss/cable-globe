@@ -12,6 +12,7 @@
         <h1>Cable Globe <span class="sub">v0.1</span></h1>
         <span class="sub">Open layers only. No TeleGeography data. Unofficial; not affiliated with any cable operator.</span>
         <label class="sub">Year <input type="range" id="year" min="1850" max="2026" value="2026" /> <b id="yearVal">2026</b></label>
+        <button type="button" id="scenarioBtn" title="Scenarios">Scenarios</button>
         <button type="button" id="optBtn" title="Options">Options</button>
       </header>
       <div style="position:relative;min-height:0">
@@ -20,6 +21,11 @@
           <div class="kpi"><span>Year</span><b id="kpiYear">2026</b></div>
           <div class="kpi"><span>Historic (ESTIMATE)</span><b id="kpiHistoric">0</b></div>
           <div class="kpi"><span>Scenario</span><b id="kpiScenario">none</b></div>
+        </aside>
+        <aside id="scenarioPanel" hidden>
+          <h4>Scenarios</h4>
+          <button type="button" id="scenarioTongaBtn">Tonga 2022 eruption</button>
+          <button type="button" id="scenarioClearBtn">Clear scenario</button>
         </aside>
         <aside id="options" hidden>
           <h4>Options</h4>
