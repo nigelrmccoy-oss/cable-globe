@@ -17,7 +17,7 @@ function addRing(group: THREE.Group, ring: Ring): void {
 }
 
 /** Natural Earth 110m country outlines, public domain. Used when GEBCO imagery is unavailable, and kept as a light coastline cue. */
-export async function addCoastlineFallback(scene: THREE.Scene, force = false, textureApplied = true): Promise<void> {
+export async function addCoastlineFallback(scene: THREE.Object3D, force = false, textureApplied = true): Promise<void> {
   // Keep outlines visible as a coastline cue even when imagery loaded.
   void force; void textureApplied;
   try {
@@ -71,11 +71,11 @@ function greatCircle(lon1: number, lat1: number, lon2: number, lat2: number, n =
 }
 
 /** Schematic Tonga–Fiji link from published landing towns. Path between landings is ESTIMATE. */
-export function addTongaLink(scene: THREE.Scene): THREE.Line {
+export function addTongaLink(scene: THREE.Object3D): THREE.Line {
   const pts = greatCircle(-175.21859, -21.1267, 178.44217, -18.14159);
   const curve = new THREE.CatmullRomCurve3(pts);
   const tube = new THREE.Mesh(
-    new THREE.TubeGeometry(curve, 64, 0.012, 6, false),
+    new THREE.TubeGeometry(curve, 64, 0.022, 8, false),
     new THREE.MeshBasicMaterial({ color: 0x66d0ff }),
   );
   tube.name = 'tonga-cable-system';
@@ -87,9 +87,9 @@ export function addTongaLink(scene: THREE.Scene): THREE.Line {
 export function setTongaSevered(line: THREE.Object3D, severed: boolean): void {
   const mat = (line as THREE.Mesh).material as THREE.MeshBasicMaterial;
   if (severed) {
-    mat.color.set(0xc47a3a);
-    mat.transparent = true;
-    mat.opacity = 0.7;
+    mat.color.set(0xffb000);
+    mat.transparent = false;
+    mat.opacity = 1;
   } else {
     mat.color.set(0x66d0ff);
     mat.transparent = false;

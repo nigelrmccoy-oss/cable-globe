@@ -54,27 +54,40 @@ async function loadGebcoTexture(cache: Awaited<ReturnType<typeof import('./map/M
   const key = cacheKey('gebco', 'world-opaque');
   const cached = await cache.cacheGet<Blob | ArrayBuffer>(key);
 
-  let blob: Blob;
-  if (cached && !(cached.data instanceof String)) {
-    blob = cached.data instanceof Blob ? cached.data : new Blob([cached.data]);
-  } else {
-    // Fetch GEBCO WMS image (low-res world view)
-    const url = `${GEBCO_WMS_URL}&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&BBOX=-180,-90,180,90&CRS=EPSG:4326&WIDTH=2048&HEIGHT=1024&LAYERS=GEBCO_LATEST&FORMAT=image/png&TRANSPARENT=FALSE`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`GEBCO fetch failed: ${res.status}`);
-    blob = await res.blob();
+  // cachePut stores the row payload as given, so the image comes back wrapped as { data: Blob }.
+  const raw: unknown = cached ? cached.data : null;
+  const stored: unknown = raw instanceof Blob || raw instanceof ArrayBuffer
+    ? raw
+    : (raw && typeof raw === 'object' ? (raw as { data?: unknown }).data : null);
 
-    // Cache the image data as Blob
-    await cache.cachePut(key, { data: blob });
+  const fromBlob = async (blob: Blob): Promise<THREE.Texture> => {
+    const url = URL.createObjectURL(blob);
+    try {
+      const texture = await new THREE.TextureLoader().loadAsync(url);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      return texture;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+
+  if (stored instanceof Blob || stored instanceof ArrayBuffer) {
+    try {
+      return await fromBlob(stored instanceof Blob ? stored : new Blob([stored]));
+    } catch (err) {
+      console.warn('Cached GEBCO texture unreadable, refetching:', err);
+    }
   }
 
   try {
-    // Create texture from Blob
-    const url = URL.createObjectURL(blob);
-    const texture = await new THREE.TextureLoader().loadAsync(url);
-    URL.revokeObjectURL(url);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    return texture;
+    // Fetch GEBCO WMS image (low-res world view)
+    const url = GEBCO_WMS_URL + '&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&BBOX=-180,-90,180,90&CRS=EPSG:4326&WIDTH=2048&HEIGHT=1024&LAYERS=GEBCO_LATEST&FORMAT=image/png&TRANSPARENT=FALSE';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('GEBCO fetch failed: ' + res.status);
+    const blob = await res.blob();
+    // Cache the image data as Blob
+    await cache.cachePut(key, { data: blob });
+    return await fromBlob(blob);
   } catch (err) {
     console.warn('GEBCO texture failed:', err);
     return null;

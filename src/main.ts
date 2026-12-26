@@ -41,17 +41,11 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x02060c);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 20);
-{
-  const lat = 28, lon = 0, r = 3.2;
-  const phi = (90 - lat) * Math.PI / 180;
-  const theta = (lon + 180) * Math.PI / 180;
-  camera.position.copy(new THREE.Vector3().setFromSphericalCoords(r, phi, theta));
-  camera.lookAt(0, 0, 0);
-}
+camera.position.set(0, 0, 3.2);
 
 const globe = await createGlobe(scene, cache, { radius: 1, segments: 64, camera, renderer });
-await addCoastlineFallback(scene, false, globe.userData.textureApplied === true);
-const tongaLink = addTongaLink(scene);
+await addCoastlineFallback(globe, false, globe.userData.textureApplied === true);
+const tongaLink = addTongaLink(globe);
 function lookAtTonga(): void {
   const lat = -19.6, lon = -178.4, r = 3.2;
   const phi = (90 - lat) * Math.PI / 180;
@@ -77,7 +71,6 @@ function resize(): void {
 window.addEventListener('resize', resize);
 resize();
 function tick(): void {
-  globe.rotation.y += 0.0015;
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }
@@ -118,6 +111,9 @@ updateHistoricCount();
 // Setup modern cable layers
 await setupLayers(scene, cache);
 
+// Snapshot before layers add geometry, so new cables can be parented to the globe.
+const beforeChildren = [...scene.children];
+
 // Enable and render specific cable layers
 const layers = getLayers();
 const cableLayers = ['OSM Submarine Cables', 'EMODnet Human Activities', 'NOAA Marine Cadastre (US waters)'];
@@ -129,8 +125,6 @@ for (const layerName of cableLayers) {
   }
 }
 
-// Move cable lines to globe surface
-const beforeChildren = [...scene.children];
 for (const layerName of cableLayers) {
   const layer = layers.find(l => l.name === layerName);
   if (layer) {
@@ -202,6 +196,12 @@ await setupHazards(scene, cache, camera);
 const wrecksLayer = getWrecksLayer();
 if (wrecksLayer.enabled) {
   await wrecksLayer.render(scene, cache, camera);
+}
+
+// Keep markers, coastlines and scenario geometry locked to the globe.
+for (const obj of [...scene.children]) {
+  if (obj === globe || obj instanceof THREE.Light) continue;
+  globe.add(obj);
 }
 
 document.querySelector('#foot')!.textContent =
