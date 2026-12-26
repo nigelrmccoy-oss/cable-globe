@@ -2,11 +2,12 @@ import { mountHelp } from './helpPanel.ts';
 mountHelp({
   title: 'Cable Globe help',
   how: [
-    'Drag the year slider to see historic cables. Open Scenarios for the Tonga 2022 eruption.',
+    'Drag the globe to spin it, and use the mouse wheel to zoom. Drag the year slider to see historic cables. Open Scenarios for the Tonga 2022 eruption.',
     'Tonga 2022 dims the schematic Tonga–Fiji link to show the cut. The path between landing towns is ESTIMATE.',
     'If GEBCO imagery is offline, Natural Earth country outlines stay drawn as a coastline fallback.',
   ],
   controls: [
+    'Drag: rotate the globe. Mouse wheel: zoom in and out.',
     'Year slider: change the displayed year.',
     'Scenarios: Tonga 2022 or clear.',
     'H or ? Help (H): open this help.',
@@ -47,9 +48,12 @@ const globe = await createGlobe(scene, cache, { radius: 1, segments: 64, camera,
 await addCoastlineFallback(globe, false, globe.userData.textureApplied === true);
 const tongaLink = addTongaLink(globe);
 function lookAtTonga(): void {
+  globe.rotation.set(0, 0, 0);
+  drag.vx = 0;
+  drag.vy = 0;
   const lat = -19.6, lon = -178.4, r = 3.2;
   const phi = (90 - lat) * Math.PI / 180;
-  const theta = (lon + 180) * Math.PI / 180;
+  const theta = (lon + 90) * Math.PI / 180;
   const dir = new THREE.Vector3().setFromSphericalCoords(1, phi, theta);
   camera.position.copy(dir.multiplyScalar(r));
   camera.lookAt(0, 0, 0);
@@ -70,7 +74,64 @@ function resize(): void {
 }
 window.addEventListener('resize', resize);
 resize();
+// Pointer drag rotates the globe (all layers are parented to it); wheel zooms the camera.
+const drag = { active: false, id: -1, x: 0, y: 0, vx: 0, vy: 0, moved: 0 };
+canvas.style.touchAction = 'none';
+canvas.style.cursor = 'grab';
+canvas.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 && e.pointerType === 'mouse') return;
+  drag.active = true;
+  drag.id = e.pointerId;
+  drag.x = e.clientX;
+  drag.y = e.clientY;
+  drag.vx = 0;
+  drag.vy = 0;
+  drag.moved = 0;
+  canvas.setPointerCapture(e.pointerId);
+  canvas.style.cursor = 'grabbing';
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (!drag.active || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x;
+  const dy = e.clientY - drag.y;
+  drag.x = e.clientX;
+  drag.y = e.clientY;
+  drag.moved += Math.abs(dx) + Math.abs(dy);
+  const k = 0.005;
+  globe.rotation.y += dx * k;
+  globe.rotation.x = Math.max(-1.45, Math.min(1.45, globe.rotation.x + dy * k));
+  drag.vx = dx * k;
+  drag.vy = dy * k;
+});
+const endDrag = (e: PointerEvent) => {
+  if (!drag.active || e.pointerId !== drag.id) return;
+  drag.active = false;
+  canvas.style.cursor = 'grab';
+};
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+// A drag is not a click: keep the depth readout from firing after a spin.
+canvas.addEventListener('click', (e) => {
+  if (drag.moved > 6) {
+    e.stopImmediatePropagation();
+    const readout = document.getElementById('depth-readout');
+    if (readout) readout.style.display = 'none';
+  }
+}, true);
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const dist = camera.position.length();
+  const next = Math.max(1.35, Math.min(9, dist * Math.exp(e.deltaY * 0.0012)));
+  camera.position.setLength(next);
+}, { passive: false });
+
 function tick(): void {
+  if (!drag.active && (Math.abs(drag.vx) > 0.00005 || Math.abs(drag.vy) > 0.00005)) {
+    globe.rotation.y += drag.vx;
+    globe.rotation.x = Math.max(-1.45, Math.min(1.45, globe.rotation.x + drag.vy));
+    drag.vx *= 0.92;
+    drag.vy *= 0.92;
+  }
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }

@@ -216,7 +216,7 @@ async function renderArgoFloats(
 
     // Convert geographic coordinates to 3D position
     const phi = (90 - lat) * (Math.PI / 180);
-    const theta = (lon + 180) * (Math.PI / 180);
+    const theta = (lon + 90) * (Math.PI / 180);
 
     const position = new THREE.Vector3();
     position.setFromSphericalCoords(1.01, phi, theta);

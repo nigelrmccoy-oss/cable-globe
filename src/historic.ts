@@ -76,7 +76,7 @@ export async function renderHistoricCables(
     for (let i = 0; i < coordinates.length; i++) {
       const [lon, lat] = coordinates[i];
       const phi = (90 - lat) * (PI / 180);
-      const theta = (lon + 180) * (PI / 180);
+      const theta = (lon + 90) * (PI / 180);
       const v = new THREE.Vector3().setFromSphericalCoords(radius, phi, theta);
       points.push(v);
     }

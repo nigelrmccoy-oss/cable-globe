@@ -31,7 +31,7 @@ export async function renderObservatories(
     const lon = obs.lon;
     const radius = 1;
     const phi = (90 - lat) * (Math.PI / 180);
-    const theta = (lon + 180) * (Math.PI / 180);
+    const theta = (lon + 90) * (Math.PI / 180);
 
     const position = new THREE.Vector3();
     position.setFromSphericalCoords(radius, phi, theta);
@@ -112,7 +112,7 @@ export async function renderObservatories(
     const lon = obs.lon;
     const radius = 1;
     const phi = (90 - lat) * (Math.PI / 180);
-    const theta = (lon + 180) * (Math.PI / 180);
+    const theta = (lon + 90) * (Math.PI / 180);
 
     const position = new THREE.Vector3();
     position.setFromSphericalCoords(radius, phi, theta);

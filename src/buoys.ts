@@ -192,7 +192,7 @@ export async function renderBuoys(
 
   const data = await loadBuoyData(cache);
   if (!data || data.stations.length === 0) {
-    console.warn('No buoy data available');
+    // Static hosting has no live NDBC feed; an empty list is expected, not a fault.
     return;
   }
 
@@ -213,9 +213,10 @@ export async function renderBuoys(
     const latRad = (buoy.lat * Math.PI) / 180;
     const lonRad = (buoy.lon * Math.PI) / 180;
     const radius = 1.0;
-    const x = -radius * Math.cos(latRad) * Math.sin(lonRad);
-    const z = radius * Math.sin(latRad);
-    const y = radius * Math.cos(latRad) * Math.cos(lonRad);
+    // Same frame as THREE.SphereGeometry UVs: u=0 (lon -180) is on -x, lon -90 faces +z.
+    const x = radius * Math.cos(latRad) * Math.cos(lonRad);
+    const y = radius * Math.sin(latRad);
+    const z = -radius * Math.cos(latRad) * Math.sin(lonRad);
 
     const position = new THREE.Vector3(x, y, z);
     const pin = createBuoyPin(buoy, scene, position);
@@ -234,7 +235,7 @@ export async function renderDartBuoys(
 
   const data = await loadBuoyData(cache);
   if (!data || data.stations.length === 0) {
-    console.warn('No buoy data available');
+    // Static hosting has no live NDBC feed; an empty list is expected, not a fault.
     return;
   }
 

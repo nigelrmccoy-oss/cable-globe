@@ -374,18 +374,43 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
           linewidth: 2,
         });
 
-        const points: THREE.Vector3[] = [];
-        for (const [lon, lat] of cable.geometry.coordinates) {
-          const phi = (90 - lat) * (Math.PI / 180);
-          const theta = (lon + 180) * (Math.PI / 180);
-          points.push(new THREE.Vector3().setFromSphericalCoords(1, phi, theta));
+        const raw = cable.geometry.coordinates as [number, number][];
+        // Split at the antimeridian so a tube never cuts a chord through the globe.
+        const segments: [number, number][][] = [];
+        let seg: [number, number][] = [];
+        for (let i = 0; i < raw.length; i++) {
+          if (i > 0 && Math.abs(raw[i][0] - raw[i - 1][0]) > 180) {
+            if (seg.length > 1) segments.push(seg);
+            seg = [];
+          }
+          seg.push(raw[i]);
         }
+        if (seg.length > 1) segments.push(seg);
 
-        if (points.length < 2) continue;
-        const curve = new THREE.CatmullRomCurve3(points);
-        const geometry = new THREE.TubeGeometry(curve, Math.max(8, points.length * 2), 0.006, 5, false);
-        const line = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color, depthTest: true }));
-        scene.add(line);
+        for (const coords of segments) {
+          const points: THREE.Vector3[] = [];
+          for (const [lon, lat] of coords) {
+            const phi = (90 - lat) * (Math.PI / 180);
+            const theta = (lon + 90) * (Math.PI / 180);
+            points.push(new THREE.Vector3().setFromSphericalCoords(1.014, phi, theta));
+          }
+          if (points.length < 2) continue;
+          const curve = new THREE.CatmullRomCurve3(points);
+          const tubular = Math.max(8, points.length * 2);
+          // Dark casing under a bright core keeps cables crisp over pale shelf bathymetry.
+          const casing = new THREE.Mesh(
+            new THREE.TubeGeometry(curve, tubular, 0.016, 6, false),
+            new THREE.MeshBasicMaterial({ color: 0x021018, depthTest: true }),
+          );
+          const core = new THREE.Mesh(
+            new THREE.TubeGeometry(curve, tubular, 0.010, 6, false),
+            new THREE.MeshBasicMaterial({ color: cable.type === 'telecom' ? 0x5ffcff : color, depthTest: true }),
+          );
+          casing.renderOrder = 2;
+          core.renderOrder = 3;
+          scene.add(casing);
+          scene.add(core);
+        }
       }
     },
   });
@@ -434,7 +459,7 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
         const points: THREE.Vector3[] = [];
         for (const [lon, lat] of feature.geometry.coordinates) {
           const phi = (90 - lat) * (Math.PI / 180);
-          const theta = (lon + 180) * (Math.PI / 180);
+          const theta = (lon + 90) * (Math.PI / 180);
           points.push(new THREE.Vector3().setFromSphericalCoords(1, phi, theta));
         }
 
@@ -485,7 +510,7 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
         const points: THREE.Vector3[] = [];
         for (const [lon, lat] of pipeline.geometry.coordinates) {
           const phi = (90 - lat) * (Math.PI / 180);
-          const theta = (lon + 180) * (Math.PI / 180);
+          const theta = (lon + 90) * (Math.PI / 180);
           points.push(new THREE.Vector3().setFromSphericalCoords(1, phi, theta));
         }
 
@@ -540,7 +565,7 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
         const points: THREE.Vector3[] = [];
         for (const [lon, lat] of cable.geometry.coordinates) {
           const phi = (90 - lat) * (Math.PI / 180);
-          const theta = (lon + 180) * (Math.PI / 180);
+          const theta = (lon + 90) * (Math.PI / 180);
           points.push(new THREE.Vector3().setFromSphericalCoords(1, phi, theta));
         }
 

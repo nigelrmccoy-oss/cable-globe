@@ -4,7 +4,7 @@ type Ring = number[][];
 
 function sph(lon: number, lat: number, r = 1.004): THREE.Vector3 {
   const phi = (90 - lat) * (Math.PI / 180);
-  const theta = (lon + 180) * (Math.PI / 180);
+  const theta = (lon + 90) * (Math.PI / 180);
   return new THREE.Vector3().setFromSphericalCoords(r, phi, theta);
 }
 
@@ -12,7 +12,7 @@ function addRing(group: THREE.Group, ring: Ring): void {
   if (!ring || ring.length < 2) return;
   const pts = ring.map(([lon, lat]) => sph(lon, lat));
   const geo = new THREE.BufferGeometry().setFromPoints(pts);
-  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xd7e6c8 }));
+  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xf4f1d0, transparent: true, opacity: 0.85 }));
   group.add(line);
 }
 
@@ -75,12 +75,22 @@ export function addTongaLink(scene: THREE.Object3D): THREE.Line {
   const pts = greatCircle(-175.21859, -21.1267, 178.44217, -18.14159);
   const curve = new THREE.CatmullRomCurve3(pts);
   const tube = new THREE.Mesh(
-    new THREE.TubeGeometry(curve, 64, 0.022, 8, false),
+    new THREE.TubeGeometry(curve, 64, 0.024, 10, false),
     new THREE.MeshBasicMaterial({ color: 0x66d0ff }),
   );
   tube.name = 'tonga-cable-system';
   tube.userData.tongaLink = true;
+  tube.renderOrder = 4;
   scene.add(tube);
+  for (const end of [pts[0], pts[pts.length - 1]]) {
+    const marker = new THREE.Mesh(
+      new THREE.SphereGeometry(0.028, 12, 8),
+      new THREE.MeshBasicMaterial({ color: 0xffffff }),
+    );
+    marker.position.copy(end);
+    marker.name = 'tonga-cable-landing';
+    scene.add(marker);
+  }
   return tube as unknown as THREE.Line;
 }
 

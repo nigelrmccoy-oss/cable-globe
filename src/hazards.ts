@@ -209,7 +209,7 @@ export async function setupHazards(
             const lon = parts[1];
             const radius = 1;
             const phi = (90 - lat) * (Math.PI / 180);
-            const theta = (lon + 180) * (Math.PI / 180);
+            const theta = (lon + 90) * (Math.PI / 180);
             const position = new THREE.Vector3();
             position.setFromSphericalCoords(radius, phi, theta);
             const pin = createHazardPin(position, 0xffff00);
@@ -258,7 +258,7 @@ export async function setupHazards(
           const lon = area.lon;
           const radius = 1;
           const phi = (90 - lat) * (Math.PI / 180);
-          const theta = (lon + 180) * (Math.PI / 180);
+          const theta = (lon + 90) * (Math.PI / 180);
           const position = new THREE.Vector3();
           position.setFromSphericalCoords(radius, phi, theta);
           const pin = createHazardPin(position, 0xff0000);
@@ -284,7 +284,7 @@ export async function setupHazards(
           const lon = cyclone.lon;
           const radius = 1;
           const phi = (90 - lat) * (Math.PI / 180);
-          const theta = (lon + 180) * (Math.PI / 180);
+          const theta = (lon + 90) * (Math.PI / 180);
           const position = new THREE.Vector3();
           position.setFromSphericalCoords(radius, phi, theta);
           const pin = createHazardPin(position, 0xff00ff);

@@ -51,7 +51,7 @@ async function loadGebcoTexture(cache: Awaited<ReturnType<typeof import('./map/M
     return null;
   }
 
-  const key = cacheKey('gebco', 'world-opaque');
+  const key = cacheKey('gebco', 'world-opaque-wms13-latlon');
   const cached = await cache.cacheGet<Blob | ArrayBuffer>(key);
 
   // cachePut stores the row payload as given, so the image comes back wrapped as { data: Blob }.
@@ -81,7 +81,7 @@ async function loadGebcoTexture(cache: Awaited<ReturnType<typeof import('./map/M
 
   try {
     // Fetch GEBCO WMS image (low-res world view)
-    const url = GEBCO_WMS_URL + '&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&BBOX=-180,-90,180,90&CRS=EPSG:4326&WIDTH=2048&HEIGHT=1024&LAYERS=GEBCO_LATEST&FORMAT=image/png&TRANSPARENT=FALSE';
+    const url = GEBCO_WMS_URL + '&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&BBOX=-90,-180,90,180&CRS=EPSG:4326&WIDTH=2048&HEIGHT=1024&LAYERS=GEBCO_LATEST&FORMAT=image/png&TRANSPARENT=FALSE';
     const res = await fetch(url);
     if (!res.ok) throw new Error('GEBCO fetch failed: ' + res.status);
     const blob = await res.blob();
@@ -159,7 +159,7 @@ async function getDepthAtCoordinates(
   lon: number
 ): Promise<number | null> {
   try {
-    const url = `${GEBCO_WMS_URL}&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&BBOX=${lon - 0.01},${lat - 0.01},${lon + 0.01},${lat + 0.01}&CRS=EPSG:4326&WIDTH=256&HEIGHT=256&LAYERS=GEBCO_LATEST&QUERY_LAYERS=GEBCO_LATEST&INFO_FORMAT=text/plain&FEATURE_COUNT=1&I=128&J=128`;
+    const url = `${GEBCO_WMS_URL}&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&BBOX=${lat - 0.01},${lon - 0.01},${lat + 0.01},${lon + 0.01}&CRS=EPSG:4326&WIDTH=256&HEIGHT=256&LAYERS=GEBCO_LATEST&QUERY_LAYERS=GEBCO_LATEST&INFO_FORMAT=text/plain&FEATURE_COUNT=1&I=128&J=128`;
     const res = await fetch(url);
     if (!res.ok) return null;
 
