@@ -17,9 +17,8 @@ export async function createGlobe(scene: THREE.Scene, cache: Awaited<ReturnType<
 
   // Create base globe geometry
   const geometry = new THREE.SphereGeometry(radius, segments, segments / 2);
-  const material = new THREE.MeshPhongMaterial({
+  const material = new THREE.MeshBasicMaterial({
     color: 0x123a5c, // fallback blue color
-    shininess: 8,
   });
 
   const globe = new THREE.Mesh(geometry, material);
@@ -52,7 +51,7 @@ async function loadGebcoTexture(cache: Awaited<ReturnType<typeof import('./map/M
     return null;
   }
 
-  const key = cacheKey('gebco', 'world');
+  const key = cacheKey('gebco', 'world-opaque');
   const cached = await cache.cacheGet<Blob | ArrayBuffer>(key);
 
   let blob: Blob;
@@ -60,7 +59,7 @@ async function loadGebcoTexture(cache: Awaited<ReturnType<typeof import('./map/M
     blob = cached.data instanceof Blob ? cached.data : new Blob([cached.data]);
   } else {
     // Fetch GEBCO WMS image (low-res world view)
-    const url = `${GEBCO_WMS_URL}&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&BBOX=-180,-90,180,90&CRS=EPSG:4326&WIDTH=2048&HEIGHT=1024&LAYERS=GEBCO_LATEST&FORMAT=image/png&TRANSPARENT=TRUE`;
+    const url = `${GEBCO_WMS_URL}&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&BBOX=-180,-90,180,90&CRS=EPSG:4326&WIDTH=2048&HEIGHT=1024&LAYERS=GEBCO_LATEST&FORMAT=image/png&TRANSPARENT=FALSE`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`GEBCO fetch failed: ${res.status}`);
     blob = await res.blob();

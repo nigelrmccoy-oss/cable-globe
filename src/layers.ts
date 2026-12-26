@@ -113,9 +113,11 @@ function parseOsmSubmarine(geojson: GeoJSON): OsmCableFeature[] {
       type = 'power';
     } else if (tags['man_made'] === 'pipeline' && tags['location'] === 'underwater') {
       type = 'pipeline';
-    } else if (tags['telecom'] === 'cable' || tags['submarine'] === 'yes') {
+    } else if (tags['telecom'] === 'cable' || tags['submarine'] === 'yes' || tags['cableType'] === 'line' || tags['kind'] === 'cable') {
       type = 'telecom';
     }
+    if (tags['cableType'] === 'power') type = 'power';
+    if (tags['cableType'] === 'pipeline') type = 'pipeline';
 
     features.push({
       type,
@@ -363,7 +365,7 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
 
       // Render cables on the globe
       for (const cable of cables) {
-        const color = cable.type === 'telecom' ? 0x0000ff :
+        const color = cable.type === 'telecom' ? 0x7df9ff :
                      cable.type === 'power' ? 0xffff00 :
                      cable.type === 'pipeline' ? 0xff0000 : 0x888888;
 
@@ -379,8 +381,10 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
           points.push(new THREE.Vector3().setFromSphericalCoords(1, phi, theta));
         }
 
-        const geometry = new THREE.BufferGeometry().setFromPoints(points);
-        const line = new THREE.Line(geometry, material);
+        if (points.length < 2) continue;
+        const curve = new THREE.CatmullRomCurve3(points);
+        const geometry = new THREE.TubeGeometry(curve, Math.max(8, points.length * 2), 0.006, 5, false);
+        const line = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color, depthTest: true }));
         scene.add(line);
       }
     },
@@ -524,7 +528,7 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
 
       // Render cables on the globe
       for (const cable of cables) {
-        const color = cable.type === 'telecom' ? 0x0000ff :
+        const color = cable.type === 'telecom' ? 0x7df9ff :
                      cable.type === 'power' ? 0xffff00 :
                      cable.type === 'pipeline' ? 0xff0000 : 0x888888;
 

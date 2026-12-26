@@ -41,7 +41,13 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x02060c);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 20);
-camera.position.set(0, 0, 3.2);
+{
+  const lat = 28, lon = 0, r = 3.2;
+  const phi = (90 - lat) * Math.PI / 180;
+  const theta = (lon + 180) * Math.PI / 180;
+  camera.position.copy(new THREE.Vector3().setFromSphericalCoords(r, phi, theta));
+  camera.lookAt(0, 0, 0);
+}
 
 const globe = await createGlobe(scene, cache, { radius: 1, segments: 64, camera, renderer });
 await addCoastlineFallback(scene, false, globe.userData.textureApplied === true);
@@ -56,7 +62,7 @@ function lookAtTonga(): void {
 }
 
 
-scene.add(new THREE.AmbientLight(0x6688aa, 0.5));
+scene.add(new THREE.AmbientLight(0xffffff, 1.35));
 const sun = new THREE.DirectionalLight(0xffffff, 0.9);
 sun.position.set(4, 2, 3);
 scene.add(sun);
@@ -132,12 +138,14 @@ for (const layerName of cableLayers) {
     const newObjects = afterChildren.filter(obj => !beforeChildren.includes(obj));
 
     for (const obj of newObjects) {
-      if (obj instanceof THREE.Line) {
+      if (obj instanceof THREE.Line || obj instanceof THREE.Mesh) {
         obj.userData.layerName = layerName;
         globe.add(obj);
 
         // Move vertices to globe surface
-        if (obj.geometry instanceof THREE.BufferGeometry) {
+        if (obj instanceof THREE.Mesh) {
+          // Keep tube thickness; tubes are already built on the globe surface.
+        } else if (obj.geometry instanceof THREE.BufferGeometry) {
           const positions = obj.geometry.attributes.position;
           const array = positions.array as Float32Array;
 
