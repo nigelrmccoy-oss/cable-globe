@@ -3,17 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cable Globe v0.1 — undersea cables (unofficial)</title>
+    <title>Cable Globe v0.2 — undersea cables (unofficial)</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <div id="app">
       <header id="top">
-        <h1>Cable Globe <span class="sub">v0.1</span></h1>
+        <h1>Cable Globe <span class="sub">v0.2</span></h1>
         <span class="sub">Open layers only. No TeleGeography data. Unofficial; not affiliated with any cable operator.</span>
         <label class="sub">Year <input type="range" id="year" min="1850" max="2026" value="2026" /> <b id="yearVal">2026</b></label>
         <button type="button" id="scenarioBtn" title="Scenarios">Scenarios</button>
         <button type="button" id="optBtn" title="Options">Options</button>
+        <nav id="regionNav" aria-label="Jump to region">
+          <span class="sub">Jump to</span>
+          <button type="button" data-region="americas">Americas</button>
+          <button type="button" data-region="europe-africa">Europe/Africa</button>
+          <button type="button" data-region="asia">Asia</button>
+          <button type="button" data-region="pacific-tonga">Pacific/Tonga</button>
+          <button type="button" id="resetViewBtn" title="Back to the starting view">Reset View</button>
+        </nav>
       </header>
       <div style="position:relative;min-height:0">
         <canvas id="view"></canvas>
@@ -27,6 +35,13 @@
           <button type="button" id="scenarioTongaBtn">Tonga 2022 eruption</button>
           <button type="button" id="scenarioClearBtn">Clear scenario</button>
         </aside>
+        <div id="tongaTimeline" hidden role="group" aria-label="Tonga 2022 repair timeline">
+          <b>Tonga 2022 timeline</b>
+          <button type="button" id="tongaOutageBtn" aria-pressed="true">Outage · 15 Jan–22 Feb 2022</button>
+          <button type="button" id="tongaRepairedBtn" aria-pressed="false">Repaired · after 22 Feb 2022</button>
+          <span id="tongaPhaseNote" class="sub"></span>
+        </div>
+        <div id="navHint" aria-hidden="true">Drag to spin · Wheel to zoom · Click a cable for details</div>
         <aside id="options" hidden>
           <h4>Options</h4>
           <div class="kpi"><span>Map cache</span><b id="mcSize">— of 16 GB</b></div>

@@ -107,5 +107,16 @@ export async function renderHistoricCables(
 
     // Store reference for later visibility updates
     (line as any).historicCable = props;
+    line.userData.cableCard = {
+      kind: 'historic',
+      name: props.name,
+      endpoints: [coordinates[0], coordinates[coordinates.length - 1]],
+      estimate: props.estimate,
+      source: props.source,
+      inServiceFrom: props.inServiceFrom,
+      inServiceTo: props.inServiceTo,
+      status: props.status,
+      capacityNote: props.capacityNote,
+    };
   }
 }

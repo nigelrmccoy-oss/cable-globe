@@ -5,6 +5,8 @@ import { CACHE_VERSION, CACHE_CAP_BYTES, mayPersist, cacheKey } from '../src/map
 import { LOCAL_ONTARIO, bboxIsOntario, defaultMirrors, pickMirrors, MISS_LIMIT } from '../src/map/OverpassClient.ts';
 import { YEAR_MIN, YEAR_MAX, setYear, currentYear, visibleInYear } from '../src/ui/timeline.ts';
 import { loadHistoric, visibleInYear as historicVisibleInYear } from '../src/historic.ts';
+import { VIEW_REGIONS, DEFAULT_VIEW, tongaPhaseSevered } from '../src/viewRegions.ts';
+import { buildCableCard, matchCableInfo } from '../src/cableCard.ts';
 
 let failed = 0;
 function check(name: string, fn: () => void): void {
@@ -72,6 +74,32 @@ check('bake-osm-cables --dry-run exits 0 and does not advertise the Ontario loca
   assert.equal(out.includes('12346'), false);
   assert.equal(out.includes('127.0.0.1'), false);
   assert.equal(out.includes(LOCAL_ONTARIO), false);
+});
+
+check('v0.2 region jumps cover Americas, Europe/Africa, Asia, Pacific/Tonga', () => {
+  assert.deepEqual(VIEW_REGIONS.map((r) => r.label), ['Americas', 'Europe/Africa', 'Asia', 'Pacific/Tonga']);
+  const tonga = VIEW_REGIONS.find((r) => r.id === 'pacific-tonga')!;
+  assert.equal(tonga.lon, -178.4);
+  assert.equal(DEFAULT_VIEW.distance, 3.2);
+});
+
+check('v0.2 Tonga timeline: outage severed, repaired in service', () => {
+  assert.equal(tongaPhaseSevered('outage'), true);
+  assert.equal(tongaPhaseSevered('repaired'), false);
+});
+
+check('v0.2 cable card shows landings from cable_info and ESTIMATE note', () => {
+  const list = JSON.parse(readFileSync(new URL('../data/cable_info.json', import.meta.url), 'utf8'));
+  assert.equal(matchCableInfo('TAT-1', list)?.id, 'tat-1');
+  const hist = buildCableCard({ kind: 'historic', name: 'TAT-1', estimate: true, endpoints: [[-5.5, 56.4], [-54, 48.2]] }, list);
+  assert.ok(hist.rows.some(([k]) => k === 'Landing points'));
+  assert.ok(hist.note.startsWith('ESTIMATE'));
+  const tonga = buildCableCard({ kind: 'tonga', name: 'Tonga Cable System (Tonga–Fiji)', estimate: true }, list, 'Repaired: in service again from 22 Feb 2022');
+  assert.ok(tonga.rows.some(([k, v]) => k === 'Landing points' && v.includes('Tonga')));
+  assert.ok(tonga.rows.some(([k]) => k === 'Tonga 2022'));
+  const osm = buildCableCard({ kind: 'osm', name: 'Atlantic Crossing 1 (AC1)Seg.B1', cableType: 'line', endpoints: [[-5.69, 50.08], [4.6, 52.56]], sourceUrl: 'https://www.openstreetmap.org/way/78419330' }, list);
+  assert.ok(osm.rows.some(([k]) => k === 'Drawn endpoints'));
+  assert.ok(osm.rows.some(([k, v]) => k === 'Source' && v.includes('openstreetmap')));
 });
 
 if (failed) { console.error(`${failed} failed`); process.exit(1); }

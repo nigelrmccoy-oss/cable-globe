@@ -80,6 +80,13 @@ export function addTongaLink(scene: THREE.Object3D): THREE.Line {
   );
   tube.name = 'tonga-cable-system';
   tube.userData.tongaLink = true;
+  tube.userData.cableCard = {
+    kind: 'tonga',
+    name: 'Tonga Cable System (Tonga–Fiji)',
+    cableType: 'telecom',
+    endpoints: [[-175.21859, -21.1267], [178.44217, -18.14159]],
+    estimate: true,
+  };
   tube.renderOrder = 4;
   scene.add(tube);
   for (const end of [pts[0], pts[pts.length - 1]]) {
@@ -89,6 +96,7 @@ export function addTongaLink(scene: THREE.Object3D): THREE.Line {
     );
     marker.position.copy(end);
     marker.name = 'tonga-cable-landing';
+    marker.userData.cableCard = tube.userData.cableCard;
     scene.add(marker);
   }
   return tube as unknown as THREE.Line;

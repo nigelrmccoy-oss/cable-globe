@@ -86,7 +86,9 @@ export async function renderObservatories(
     }
 
     function onClick(event: MouseEvent) {
-      mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+      
+      if (!(event.target instanceof HTMLCanvasElement)) return;
+      if (pin.getWorldPosition(new THREE.Vector3()).dot(camera.position) <= 0) return;mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
       mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
       raycaster.setFromCamera(mouse, camera);
       const intersects = raycaster.intersectObject(pin);
@@ -168,7 +170,9 @@ export async function renderObservatories(
     }
 
     function onClick(event: MouseEvent) {
-      mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+      
+      if (!(event.target instanceof HTMLCanvasElement)) return;
+      if (pin.getWorldPosition(new THREE.Vector3()).dot(camera.position) <= 0) return;mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
       mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
       raycaster.setFromCamera(mouse, camera);
       const intersects = raycaster.intersectObject(pin);

@@ -3,18 +3,34 @@ mountHelp({
   title: 'Cable Globe help',
   how: [
     'Drag the globe to spin it, and use the mouse wheel to zoom. Drag the year slider to see historic cables. Open Scenarios for the Tonga 2022 eruption.',
-    'Tonga 2022 dims the schematic Tonga–Fiji link to show the cut. The path between landing towns is ESTIMATE.',
+    'Use <b>Jump to</b> in the top bar to face the Americas, Europe/Africa, Asia or the Pacific/Tonga. <b>Reset View</b> returns to the starting view.',
+    'Click a submarine cable, a historic route, or the Tonga link to open an info card with its name, landing points or drawn endpoints, and its source. Press Esc or × to close it.',
+    'Tonga 2022 shows the schematic Tonga–Fiji link in orange while it was cut. Use the timeline strip to switch between the <b>Outage (15 Jan–22 Feb 2022)</b> and <b>Repaired (after 22 Feb 2022)</b> states. The path between landing towns is ESTIMATE.',
     'If GEBCO imagery is offline, Natural Earth country outlines stay drawn as a coastline fallback.',
+    '<b>Colour legend</b><ul class="legend">' +
+      '<li><i style="background:#5ffcff"></i>Cyan: modern submarine telecom cables (OpenStreetMap; NOAA cadastre uses the same cyan)</li>' +
+      '<li><i style="background:#ffff00"></i>Yellow: underwater power cables (for example IFA 2000)</li>' +
+      '<li><i style="background:#ff0000"></i>Red: subsea pipelines in the OSM extract</li>' +
+      '<li><i style="background:#33ff99"></i>Green: historic cables in service that year (ESTIMATE routes)</li>' +
+      '<li><i style="background:#ff5555"></i>Salmon: historic cables that failed early (ESTIMATE routes)</li>' +
+      '<li><i style="background:#66d0ff"></i>Light blue: Tonga–Fiji link, in service (with white landing markers)</li>' +
+      '<li><i style="background:#ffb000"></i>Orange: Tonga–Fiji link while cut in the Tonga 2022 outage</li>' +
+      '<li><i style="background:#f4f1d0"></i>Cream outlines: coastlines (Natural Earth, public domain)</li>' +
+      '</ul>',
   ],
   controls: [
     'Drag: rotate the globe. Mouse wheel: zoom in and out.',
+    'Jump to: Americas, Europe/Africa, Asia, Pacific/Tonga. Reset View: starting view.',
+    'Click a cable: open its info card. Esc or ×: close the card.',
     'Year slider: change the displayed year.',
-    'Scenarios: Tonga 2022 or clear.',
+    'Scenarios: Tonga 2022 or clear. While Tonga 2022 is active, the timeline strip switches Outage and Repaired.',
     'H or ? Help (H): open this help.',
   ],
   glossary: [
-    ['ESTIMATE', 'A labelled approximation, not a surveyed cable route.'],
-    ['Severed link', 'The Tonga international cable shown dimmed while the 2022 scenario is active.'],
+    ['ESTIMATE', 'A labelled approximation, not a surveyed cable route. Historic routes and the Tonga link are ESTIMATE.'],
+    ['Severed link', 'The Tonga international cable shown orange while the 2022 outage phase is selected.'],
+    ['Repaired', 'The Tonga link shown light blue again, as it was after the repair on 22 Feb 2022.'],
+    ['Scenario', 'A dated event view. Tonga 2022 sets the year to 2022 and focuses the Pacific.'],
     ['Coastline fallback', 'Public-domain Natural Earth outlines used when imagery is unavailable.'],
   ],
 });
@@ -34,8 +50,11 @@ import { getWrecksLayer } from './wrecks.ts';
 import { applyScenario, clearScenario, getCurrentScenario, isScenarioActive } from './scenarios.ts';
 import { setupLayers, getLayers } from './layers.ts';
 import { addCoastlineFallback, addTongaLink, setTongaSevered } from './coastFallback.ts';
+import { DEFAULT_VIEW, VIEW_REGIONS, TONGA_PHASE_LABEL, tongaPhaseSevered, type TongaPhase } from './viewRegions.ts';
+import { buildCableCard, mountCableCard, type CableCardInfo, type CableInfoEntry } from './cableCard.ts';
 
 const cache = bindCache('cable-globe-map');
+let tongaPhase: TongaPhase = 'outage';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -47,16 +66,19 @@ camera.position.set(0, 0, 3.2);
 const globe = await createGlobe(scene, cache, { radius: 1, segments: 64, camera, renderer });
 await addCoastlineFallback(globe, false, globe.userData.textureApplied === true);
 const tongaLink = addTongaLink(globe);
-function lookAtTonga(): void {
+function lookAtLatLon(lat: number, lon: number, r = 3.2): void {
   globe.rotation.set(0, 0, 0);
   drag.vx = 0;
   drag.vy = 0;
-  const lat = -19.6, lon = -178.4, r = 3.2;
   const phi = (90 - lat) * Math.PI / 180;
   const theta = (lon + 90) * Math.PI / 180;
   const dir = new THREE.Vector3().setFromSphericalCoords(1, phi, theta);
   camera.position.copy(dir.multiplyScalar(r));
+  camera.up.set(0, 1, 0);
   camera.lookAt(0, 0, 0);
+}
+function lookAtTonga(): void {
+  lookAtLatLon(-19.6, -178.4, 3.2);
 }
 
 
@@ -295,7 +317,7 @@ function updateScenarioDisplay(): void {
   const scenario = getCurrentScenario();
   if (scenario) {
     kpiScenario.textContent = scenario.name;
-    setTongaSevered(tongaLink, true);
+    setTongaSevered(tongaLink, tongaPhaseSevered(tongaPhase));
   } else {
     kpiScenario.textContent = '';
     setTongaSevered(tongaLink, false);
@@ -323,3 +345,86 @@ function updateHistoricCount(): void {
 
 // Initialize scenario display
 updateScenarioDisplay();
+
+// ---- v0.2: region jumps, reset view, cable info cards, Tonga repair timeline ----
+for (const btn of document.querySelectorAll<HTMLButtonElement>('#regionNav [data-region]')) {
+  btn.addEventListener('click', () => {
+    const region = VIEW_REGIONS.find((x) => x.id === btn.dataset.region);
+    if (!region) return;
+    lookAtLatLon(region.lat, region.lon, camera.position.length());
+    for (const b of document.querySelectorAll('#regionNav [data-region]')) b.removeAttribute('aria-current');
+    btn.setAttribute('aria-current', 'true');
+  });
+}
+document.querySelector('#resetViewBtn')!.addEventListener('click', () => {
+  lookAtLatLon(DEFAULT_VIEW.lat, DEFAULT_VIEW.lon, DEFAULT_VIEW.distance);
+  for (const b of document.querySelectorAll('#regionNav [data-region]')) b.removeAttribute('aria-current');
+  cableCard.hide();
+});
+
+const cableCard = mountCableCard();
+let cableInfoList: CableInfoEntry[] = [];
+try {
+  const res = await fetch('./data/cable_info.json');
+  if (res.ok) {
+    const data = await res.json();
+    cableInfoList = Array.isArray(data) ? data : (data.cables ?? []);
+  }
+} catch {
+  cableInfoList = [];
+}
+
+const tongaTimeline = document.querySelector<HTMLElement>('#tongaTimeline')!;
+const tongaOutageBtn = document.querySelector<HTMLButtonElement>('#tongaOutageBtn')!;
+const tongaRepairedBtn = document.querySelector<HTMLButtonElement>('#tongaRepairedBtn')!;
+const tongaPhaseNote = document.querySelector<HTMLElement>('#tongaPhaseNote')!;
+
+function refreshTonga(): void {
+  const active = isScenarioActive();
+  tongaTimeline.hidden = !active;
+  const severed = active && tongaPhaseSevered(tongaPhase);
+  setTongaSevered(tongaLink, severed);
+  tongaOutageBtn.setAttribute('aria-pressed', String(tongaPhase === 'outage'));
+  tongaRepairedBtn.setAttribute('aria-pressed', String(tongaPhase === 'repaired'));
+  tongaPhaseNote.textContent = TONGA_PHASE_LABEL[tongaPhase];
+}
+function setTongaPhase(phase: TongaPhase): void {
+  tongaPhase = phase;
+  refreshTonga();
+}
+tongaOutageBtn.addEventListener('click', () => setTongaPhase('outage'));
+tongaRepairedBtn.addEventListener('click', () => setTongaPhase('repaired'));
+scenarioTongaBtn.addEventListener('click', () => setTongaPhase('outage'));
+scenarioClearBtn.addEventListener('click', () => { tongaPhase = 'outage'; refreshTonga(); cableCard.hide(); });
+refreshTonga();
+
+const pickRay = new THREE.Raycaster();
+pickRay.params.Line = { threshold: 0.02 };
+canvas.addEventListener('click', (e) => {
+  if (drag.moved > 6) return;
+  const rect = canvas.getBoundingClientRect();
+  const ndc = new THREE.Vector2(
+    ((e.clientX - rect.left) / rect.width) * 2 - 1,
+    -((e.clientY - rect.top) / rect.height) * 2 + 1,
+  );
+  pickRay.setFromCamera(ndc, camera);
+  const pickables: THREE.Object3D[] = [];
+  globe.traverse((o) => {
+    if (!o.userData.cableCard) return;
+    let v = true;
+    for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) v = false;
+    if (v) pickables.push(o);
+  });
+  const hits = pickRay.intersectObjects(pickables, false);
+  const globeHit = pickRay.intersectObject(globe, false)[0];
+  const hit = hits.find((h) => !globeHit || h.distance <= globeHit.distance + 0.05);
+  if (!hit) {
+    cableCard.hide();
+    return;
+  }
+  const info = hit.object.userData.cableCard as CableCardInfo;
+  const tongaState = info.kind === 'tonga' && isScenarioActive() ? TONGA_PHASE_LABEL[tongaPhase] : undefined;
+  cableCard.show(buildCableCard(info, cableInfoList, tongaState));
+  const readout = document.getElementById('depth-readout');
+  if (readout) readout.style.display = 'none';
+});

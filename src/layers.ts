@@ -408,6 +408,17 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
           );
           casing.renderOrder = 2;
           core.renderOrder = 3;
+          const card = {
+            kind: 'osm',
+            name: cable.name || 'Unnamed OSM submarine feature',
+            cableType: cable.tags['cableType'] || cable.type,
+            endpoints: [raw[0], raw[raw.length - 1]],
+            estimate: cable.tags['estimate'] === 'true',
+            sourceUrl: cable.tags['sourceUrl'],
+            licence: cable.tags['licence'],
+          };
+          casing.userData.cableCard = card;
+          core.userData.cableCard = card;
           scene.add(casing);
           scene.add(core);
         }
@@ -465,6 +476,14 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
 
         const geometry = new THREE.BufferGeometry().setFromPoints(points);
         const line = new THREE.Line(geometry, material);
+        const ec = feature.geometry.coordinates as [number, number][];
+        line.userData.cableCard = {
+          kind: 'emodnet',
+          name: feature.name || 'Unnamed EMODnet feature',
+          cableType: feature.type,
+          endpoints: [ec[0], ec[ec.length - 1]],
+          source: 'EMODnet Human Activities (CC BY 4.0)',
+        };
         scene.add(line);
       }
     },
@@ -571,6 +590,14 @@ export async function setupLayers(scene: THREE.Scene, cache: Awaited<ReturnType<
 
         const geometry = new THREE.BufferGeometry().setFromPoints(points);
         const line = new THREE.Line(geometry, material);
+        const nc = cable.geometry.coordinates as [number, number][];
+        line.userData.cableCard = {
+          kind: 'noaa',
+          name: cable.name || 'Unnamed NOAA cadastre feature',
+          cableType: cable.type,
+          endpoints: [nc[0], nc[nc.length - 1]],
+          source: 'NOAA Marine Cadastre (public domain)',
+        };
         scene.add(line);
       }
     },

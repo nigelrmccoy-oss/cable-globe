@@ -47,7 +47,9 @@ export function mountHelp(content: HelpContent): void {
   h.textContent = content.title;
   h.style.cssText = 'margin:0;font-size:18px;color:#ffe7a8';
   close.addEventListener('click', () => { panel.hidden = true; });
-  panel.append(close, h, tabs, body);
+  const legendStyle = document.createElement('style');
+  legendStyle.textContent = '#nig-help-panel ul.legend{list-style:none;padding-left:0}#nig-help-panel ul.legend i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:8px;vertical-align:middle}';
+  panel.append(close, h, tabs, body, legendStyle);
   render();
 
   function toggle(): void { panel.hidden = !panel.hidden; }
